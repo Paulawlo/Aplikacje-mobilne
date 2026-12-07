@@ -1,0 +1,1 @@
+PASS: all rows unchanged after APK update: 3 habits, 3 entries, 3 pending operations, 0 photo evidence.

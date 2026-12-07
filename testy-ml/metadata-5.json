@@ -1,0 +1,100 @@
+{
+  "continue": {
+    "iistart": "2015-01-28T15:56:09Z",
+    "continue": "||"
+  },
+  "query": {
+    "pages": {
+      "3822121": {
+        "pageid": 3822121,
+        "ns": 6,
+        "title": "File:Newspaper.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "thumburl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Newspaper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "thumbwidth": 1280,
+            "thumbheight": 4599,
+            "thumbattribs": {
+              "src": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Newspaper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 1280,
+              "height": 4599
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Newspaper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Newspaper.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3822121",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2019-10-21 10:49:39",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Newspaper",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Male boxers from the United Kingdom|PD Old|Template Unknown (author)|CC-PD-Mark|PD-old missing SDC copyright status|Template Unknown (source)",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "Newspaper cutting of 1830. Detailing rioting in Dundee. Public domain by virtue of age",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "Unknown source<span style=\"display: none;\">Unknown source</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "Public domain",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Public domain",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "false",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Copyrighted": {
+                "value": "False",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "pd",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

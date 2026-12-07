@@ -1,0 +1,13 @@
+﻿id,split,expected,decision,paper_confidence,elapsed_ms,top_labels
+paper-0,calibration,PAPER,UNCERTAIN,0.32982,537,Shoe=0.613; Room=0.588; Handbag=0.531; Chair=0.521; Desk=0.509; Pattern=0.490; Bag=0.474; Leather=0.421
+paper-1,calibration,PAPER,POSITIVE,0.75249,237,Paper=0.752; Monochrome=0.739; Metal=0.564; Vehicle=0.387; Bumper=0.357; Airplane=0.333; Aircraft=0.332; Shoe=0.331
+paper-2,calibration,PAPER,NEGATIVE,0.20226,225,Monochrome=0.906; Wall=0.901; Metal=0.457; Tire=0.427; Eyelash=0.404; Sky=0.385; Building=0.373; Bird=0.359
+paper-3,validation,PAPER,UNCERTAIN,0.13319,213,Poster=0.642; Race=0.375; Room=0.352; Vehicle=0.346; Event=0.297; Hat=0.282; Jacket=0.253; Tire=0.251
+paper-4,validation,PAPER,UNCERTAIN,0.65893,161,Paper=0.659; Pattern=0.526; Monochrome=0.410; Poster=0.277; Chair=0.233; Plant=0.218; Building=0.218; Metal=0.216
+paper-5,validation,PAPER,POSITIVE,0.87234,138,Paper=0.872; Pattern=0.365; Poster=0.152; Bird=0.150; Flesh=0.123; Newspaper=0.122; Metal=0.109; Monochrome=0.106
+other-0,calibration,OTHER,NEGATIVE,0,148,Cup=0.974; Coffee=0.962; Tableware=0.949; Food=0.894; Cuisine=0.831; Saucer=0.680; Cutlery=0.671; Flower=0.651
+other-1,calibration,OTHER,UNCERTAIN,0,148,Jacket=0.654; Tableware=0.622; Flag=0.609; Helmet=0.582; Jersey=0.552; Wine=0.500; Wheel=0.462; Smile=0.438
+other-2,calibration,OTHER,NEGATIVE,0,132,Cat=0.995; Pet=0.974; Ear=0.802; Textile=0.736; Eyelash=0.718; Fur=0.684; Pixie-bob=0.335; Dog=0.321
+other-3,validation,OTHER,NEGATIVE,0,134,Tower=0.771; Vehicle=0.739; Sky=0.631; Building=0.548; Rocket=0.465; Metal=0.426; Boat=0.326; Factory=0.265
+other-4,validation,OTHER,NEGATIVE,0,150,Monochrome=0.870; Musical instrument=0.601; Jacket=0.543; Sitting=0.423; Metal=0.396; Sky=0.385; Event=0.380; Singer=0.366
+other-5,validation,OTHER,NEGATIVE,0,166,Sky=0.809; Star=0.757; Space=0.728; Nebula=0.720; Event=0.669; Screenshot=0.238; Pattern=0.230; Glitter=0.209
