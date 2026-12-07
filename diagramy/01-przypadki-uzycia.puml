@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+actor Użytkownik as U
+actor Znajomy as Z
+rectangle "Pingwinek — istniejący APK" {
+usecase "Dopasuj cele" as A
+usecase "Dodaj wynik" as B
+usecase "Odczytaj tekst ze zdjęcia" as C
+usecase "Przeglądaj historię" as D
+usecase "Ustaw przypomnienie" as E
+}
+U --> A
+U --> B
+U --> D
+U --> E
+C ..> B : <<extend>>
+rectangle "Zakres niewdrożony" #FBE8EF {
+usecase "Utwórz parę i synchronizuj" as P
+usecase "Wspólny postęp" as G
+}
+U ..> P
+Z ..> P
+P ..> G
+@enduml

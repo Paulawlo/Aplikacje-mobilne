@@ -1,0 +1,38 @@
+@startuml
+hide methods
+class HabitRow {
+id : String <<PK>>
+type : String
+goal : Double
+days : String
+archived : Boolean
+nextGoal : Double?
+effectiveDate : String?
+}
+class EntryRow {
+id : String <<PK>>
+habitId : String <<FK>>
+date : String
+amount : Double
+points : Double
+verificationStatus : String
+syncStatus : String
+}
+class PendingOperation {
+id : String <<PK>>
+entryId : String <<unique>>
+status : WAITING_FOR_BACKEND
+}
+class PhotoEvidenceRow {
+entryId : String <<PK,FK>>
+decision : String
+labelsJson : String
+elapsedMs : Long
+model : String
+policy : String
+}
+HabitRow "1" -- "0..*" EntryRow : FK RESTRICT
+EntryRow "1" -- "0..1" PhotoEvidenceRow : FK CASCADE
+EntryRow "1" -- "1" PendingOperation : logiczne powiązanie\nbez FK
+note bottom of EntryRow : UNIQUE(habitId,date)\nTransakcja: wpis + outbox + evidence
+@enduml

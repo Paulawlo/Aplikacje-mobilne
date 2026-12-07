@@ -1,0 +1,189 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><title>Pingwinek — dokumentacja M8</title><style>body{font:15px/1.6 Arial;color:#302535;max-width:1000px;margin:50px auto;padding:0 25px}h1{font-size:30px;color:#ac215d}h2{font-size:21px;margin-top:30px}h3{font-size:17px}table{border-collapse:collapse;font-size:12px;width:100%}td,th{padding:9px;border:1px solid #d6bdcd;text-align:left;vertical-align:top}th{background:#f8e6ed}code{font-size:.9em;background:#f8edf3;padding:2px 4px;overflow-wrap:anywhere}a{color:#ac215d}section{break-before:page}img{max-width:100%}nav{background:#f8e6ed;padding:20px}@page{size:A4;margin:18mm}@media print{body{margin:0;padding:0;max-width:none;font-size:10pt}h1{font-size:22pt}h2{font-size:15pt}table{font-size:8pt}tr{break-inside:avoid}nav{display:none}.uml img{max-height:230mm}}</style><nav><b>Pingwinek / M8</b><p><a href="prezentacja.html">Prezentacja</a> · <a href="Prezentacja M8.pdf">Slajdy PDF</a> · <a href="diagramy/index.html">UML</a> · <a href="demo/Pingwinek-lokalne-demo.mp4">Nagranie lokalne</a></p></nav><section><h1>Pingwinek — dokumentacja końcowa</h1>
+<p>Stan: 5 grudnia 2026, aplikacja 0.4.0-ocr. Historyczny raport M7 dotyczy 0.3.0-rc1; aktualizacja OCR ma osobny raport w milestone7/ocr/. Dokument opisuje wykonane prace i oddziela je od uzgodnionego, lecz niezaimplementowanego zakresu.</p>
+<h2>Problem, użytkownik i zakres</h2>
+<p>Aplikacja wspiera osobę budującą regularność czytania, snu i chodzenia. Ankieta dopasowuje punkt wyjścia, lista nawyków pokazuje bieżący dzień, a pingwinek pełni rolę maskotki. Zaplanowane wspólne dbanie o pingwinka ma wspierać znajomych, jednak w aktualnym APK pozostaje niewdrożone.</p>
+<p>Wykonany zakres: onboarding i jego ponowienie bez usuwania historii; motywacja wspierająca lub konkretna; cele i dni tygodnia; dodawanie, edycja i archiwizacja nawyku; jeden wpis na nawyk/dzień; punkty częściowe; historia wpisów; aparat i galeria dla wszystkich trzech rodzajów nawyków; lokalne odczytywanie tekstu i wyników ze zdjęcia; ręczny zapis; tryb dzień/noc; codzienne przypomnienia z wyborem godziny; SQLite i trwała kolejka oczekujących operacji. Po odświeżeniu prototypu HTML dane znikają, natywna aplikacja zachowuje je w Room — to świadoma różnica środowisk.</p>
+<p>Wymagania F1–F25 z M1 i niefunkcjonalne oceniono szczegółowo w <code>../milestone7/Macierz wymagań.csv</code>. Pełne MVP obejmuje także grupę, zaproszenia, synchronizację, wspólny cykl życia, propozycję czwartego nawyku i automatyczny rozwój celów. Tych funkcji aktualny kod nie realizuje. W M6 analizę zawężono do Paper. Aktualizacja0.4 dodaje prawdziwy OCR tekstu oraz propozycje snu/kroków z podsumowań, zatwierdzane przez użytkownika. Liczba przeczytanych stron nadal jest deklarowana.</p>
+<h2>Przebieg wykonanych prac</h2>
+<table>
+<thead>
+<tr>
+<th>Etap</th>
+<th>Wykonane elementy i źródło</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M0–M1</td>
+<td>Sformułowanie problemu i zakresu; pytania produktowe; wymagania i wielokrotne doprecyzowanie punktów, harmonogramów, tolerancji i grup. Źródła w folderach milestone0 i milestone1.</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Architektura, model danych, granice prywatności i reguły Firestore; lokalne testy reguł.</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Pierwszy interaktywny prototyp: onboarding, plan nawyków i ekrany aplikacji; sesja bez konta.</td>
+</tr>
+<tr>
+<td>M4–M5</td>
+<td>Rozwinięcie nawyków i danych lokalnych; prototyp M5 z dodawaniem wyników, podglądem historii, edycją i archiwizacją. Szczegóły materiałów źródłowych pozostają w ich folderach.</td>
+</tr>
+<tr>
+<td>Wspólne UI</td>
+<td>Spójny, wyrazisty róż z zielenią i bursztynem nawyków; jasny i ciemny motyw; kwadratowe kafelki ikon; dopracowana maskotka z animacją i samym cieniem; kopie prototypów do udostępniania.</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Samodzielny Android Kotlin/Compose/Room, aparat i galeria, ML Kit Paper, analiza lokalna, ręczne wyniki, zestaw pilotażowy z oddzielną kalibracją i walidacją; demonstracja HTML. Przeniesienie lokalnych przepływów z prototypu, ponowne dopasowanie celów i rzeczywiste powiadomienia.</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>Rozszerzenie regresji reguł i Room, test północy i stref, dwa API, UI offline, testy reguł i konfiguracja rzeczywistego Firebase. Naprawa utraty draftów, daty zapisu i małego widoku. Rejestr blokerów, macierz wymagań i wewnętrzne APK RC.</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>Ta dokumentacja, UML, instrukcja od zera, studia przypadków, prezentacja i plan demonstracji. Bez wpisywania nazwisk i bez deklaracji niewykonanej próby przez inną osobę.</td>
+</tr>
+</tbody></table>
+<h2>Architektura istniejąca</h2>
+<p>Interfejs Jetpack Compose obserwuje PenguinViewModel. ViewModel waliduje akcje i uruchamia operacje asynchroniczne; reguły HabitRules i OcrPolicy nie zależą od ekranu. DAO/Room zapisuje dane SQLite. LocalSettings przechowuje preferencje, SavedStateHandle zachowuje draft ankiety i stan zdjęcia. WorkManager uruchamia przypomnienia. OcrAnalyzer wywołuje model ML Kit dołączony do APK; PhotoFiles ogranicza rozmiar i obsługuje pliki tymczasowe.</p>
+<p>Są to warstwy widok → ViewModel → DAO/usługi lokalne, z wydzieloną domeną. Nie ma obecnie osobnego repozytorium sieciowego ani modułu synchronizacji. PendingOperation jest trwałym outboxem, ale bez konsumenta wysyłającego operacje. Z tego powodu reconnect nie zmienia WAITING_FOR_BACKEND na potwierdzone.</p>
+<p>Projekt Firebase <code>pingwinek-c547c</code>: baza Firestore w Warszawie, anonimowy Auth i zarejestrowana aplikacja. Reguły zezwalają na własne dane oraz odczyt danych grupy jej członkom; wszystkie zapisy klientów są zabronione. Publikacja poprawnie przefiltrowanych danych oraz weryfikacja punktów muszą odbywać się w zaufanej usłudze, której jeszcze nie ma. Rejestracja projektu nie oznacza, że APK się z nim łączy.</p>
+<h2>Decyzje architektoniczne (ADR)</h2>
+<table>
+<thead>
+<tr>
+<th>Decyzja</th>
+<th>Uzasadnienie</th>
+<th>Skutek / ograniczenie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ADR01: Kotlin, Compose, minimum26</td>
+<td>Natywny aparat, powiadomienia i testy; Android Studio.</td>
+<td>Prototyp HTML pozostaje demonstracją, nie silnikiem APK.</td>
+</tr>
+<tr>
+<td>ADR02: Room + transakcyjny outbox</td>
+<td>Jedna transakcja wyniku, operacji i metadanych zdjęcia; unikalny habitId/date.</td>
+<td>Offline bez utraty wpisu; wysyłka jest osobną, nieukończoną funkcją.</td>
+</tr>
+<tr>
+<td>ADR03: dołączony ML Kit</td>
+<td>Pierwsza analiza bez pobierania modelu i bez wysyłania zdjęć.</td>
+<td>Większy APK; OCR nie potwierdza czytania, daty ani autentyczności.</td>
+</tr>
+<tr>
+<td>ADR04: ręczny wynik z jawnym statusem</td>
+<td>Niepewny model nie powinien blokować prowadzenia nawyku.</td>
+<td>Punkty z deklarowanej liczby stron, bez oznaczania jako zweryfikowane czytanie.</td>
+</tr>
+<tr>
+<td>ADR05: cel od następnego poniedziałku</td>
+<td>Zmiana planu nie przelicza zapisanych wcześniej punktów.</td>
+<td>Potrzebny test czasu i stref; grupa ma mieć własną strefę, obecnie używana jest strefa urządzenia.</td>
+</tr>
+<tr>
+<td>ADR06: klient bez prawa bezpośredniego zapisu do chmury</td>
+<td>Ochrona punktów, zdrowia i członkostwa przed fałszowaniem.</td>
+<td>Wymagany zaufany backend przed uruchomieniem grup.</td>
+</tr>
+<tr>
+<td>ADR07: WorkManager zamiast dokładnego alarmu</td>
+<td>Trwałe zadanie odtwarzane przez system; brak specjalnego uprawnienia exact alarm.</td>
+<td>Wybrana godzina jest docelowa; Doze/ograniczenia producenta mogą opóźniać powiadomienia.</td>
+</tr>
+</tbody></table>
+<h2>Model danych i reguły</h2>
+<ul>
+<li>HabitRow: id, nazwa, typ, cel, dni, archived, nextGoal/nextDays/effectiveDate. Archiwizacja nie usuwa wyniku.</li>
+<li>EntryRow: id, habitId, date, amount, points, źródło, verificationStatus, syncStatus, snapshot nazwy i jednostki. Unikalność habitId/date. FK RESTRICT do nawyku.</li>
+<li>PendingOperation: id, entryId unikalne, status WAITING_FOR_BACKEND. Brak implementacji retry i potwierdzania.</li>
+<li>PhotoEvidenceRow: entryId jako PK/FK, decyzja, metadane JSON (propozycje i liczba znaków OCR), czas analizy, model i wersja polityki. Bez oryginalnego zdjęcia; FK CASCADE.</li>
+<li>Room v2 dodaje photo_evidence w migracji1→2, nie czyści danych. Eksport schematu wyłączony — warto go dodać w kolejnym etapie.</li>
+</ul>
+<p>Maksimum 10 pkt za nawyk, poniżej celu proporcjonalnie, HALF_UP do jednego miejsca, ponad cel nadal10. Sen poniżej5 godzin daje0; cel snu minimum6. Dokładnie75% tygodniowo kwalifikuje. Funkcja zdrowienia: poniżej75% u dowolnej wymaganej osoby −1; dokładnie75% bez pogorszenia0; wszyscy ponad75% +1; wszyscy co najmniej90% +1.5; wspólny odpoczynek +1. Test funkcji nie jest implementacją trwałego rozliczenia grupy.</p>
+<h2>UI, UX i sprzęt</h2>
+<p>Główna nawigacja: Nawyki, Historia, Grupa, Ustawienia. Główna akcja dodania wyniku przy konkretnym nawyku; edycja i archiwizacja osobno. Archiwizacja wymaga potwierdzenia; wyniki mają obecnie tylko podgląd. Motywacja jest pytaniem o pomoc w powrocie do nawyku i może być zmieniana. Ponowne dopasowanie nie kasuje danych, cele istniejących nawyków obowiązują od poniedziałku.</p>
+<p>Zdjęcie: liczba stron → aparat/galeria → analiza → decyzja użytkownika o zapisie. Krótki komunikat, wybór propozycji i pełny tekst na żądanie; w historii pozostają wyłącznie skrócone metadane. Anulowanie aparatu nie usuwa wpisanej liczby. Brak aplikacji aparatu prowadzi do komunikatu z alternatywą galerii. Nie ma automatycznego licznika kroków ani odczytu snu z urządzenia.</p>
+<p>Powiadomienia wymagają zgody na Android13+, można ustawić godzinę i wysłać próbny komunikat „Chwila na Twoje nawyki”. Worker powiadamia wyłącznie wtedy, gdy pozostał zaplanowany nawyk bez wpisu. Testowy przycisk wysyła niezależnie od planu, jako sprawdzenie uprawnień. Testy API26/35 to emulatory, nie fizyczny telefon.</p>
+<h2>ML, OCR i prywatność</h2>
+<p>Aktualny przepływ zdjęć używa ML Kit Text Recognition16.0.1, model alfabetu łacińskiego dołączony do APK. OcrAnalyzer koryguje orientację EXIF, ogranicza rozmiar bitmapy i uruchamia rozpoznawanie lokalnie, także offline. OcrPolicy interpretuje podpisy oraz jednostki polskie/angielskie, nie rozpoznaje marki aplikacji.</p>
+<p>Czytanie wymaga dostatecznie czytelnego fragmentu tekstu; nie jest dowodem przeczytania ani liczby stron. Sen i kroki otrzymują listę możliwych wartości. Użytkownik wybiera liczbę i potwierdza dzień. Cele, podpisane fazy snu, zegar, dystans i część dat są pomijane. Nie ma gwarancji zgodności ze wszystkimi układami i językami. Przy niejasności dostępny jest tekst na żądanie oraz ręczny zapis.</p>
+<p>Statusy: OCR_TEXT_DETECTED dla tekstu i zadeklarowanych stron; OCR_USER_CONFIRMED dla potwierdzonego wyniku liczbowego. Zmiana liczby na inną niż propozycja wymaga zapisu ręcznego. Pełny tekst nie jest utrwalany; lokalne metadane zapisują liczbę znaków, propozycje, model, czas i sposób zatwierdzenia. Schemat Room pozostaje v2. Oryginał galerii zostaje; kopia robocza usuwana jest w finally.</p>
+<p>Historyczny pilotaż M6 badał Paper na12 obrazach, nie jakość obecnego OCR. Wynik1/3 pozytywnych zdjęć walidacji zaakceptowany i0/3 fałszywych akceptacji należy wyłącznie do tamtej polityki. Aktualne testy OCR na syntetycznych zdjęciach oraz regresja są w milestone7/ocr/. Nie zastępują prób własnych, prawdziwych podsumowań z różnych aplikacji.</p>
+<p>Dokładny przebieg, formaty i ograniczenia: ../milestone7/OCR — instrukcja i ograniczenia.md.</p>
+<h2>Testy i ograniczenia odbioru</h2>
+<p>Aktualizacja OCR ma osobny raport: milestone7/ocr/Raport OCR.md. Poprzednie liczniki i raport M7 pozostają historycznymi wynikami RC1.</p>
+<p>M7 zawiera wyniki JUnit, instrumentacji obu API, lokalnych reguł Firestore, rzeczywistej próby dostępu oraz UI. Szczegółowe liczniki i statusy po wykonaniu: <code>../milestone7/Raport testów M7.md</code>, <code>../milestone7/evidence/</code>.</p>
+<p>Blokery: brak kont i grup w APK, brak synchronizacji/outbox consumer i rozstrzygania konfliktów, brak trwałego serwerowego zdrowia, czwartego nawyku, progresji i przedłużenia; historia nie pokazuje brakujących dni. Testy reguł nie zastępują pełnego E2E. Nie wykonano testu na fizycznym telefonie, oceny przez niezależną osobę, próby zespołowej obrony ani uzgodnienia z prowadzącym. Nie można deklarować pełnego odbioru M7/M8.</p>
+</section><section><h1>Od pustego środowiska do demonstracji</h1>
+<p>Aktualne APK: milestone7/apk/Pingwinek-0.4.0-OCR-debug.apk. Źródła w milestone7; szczegóły aktualizacji w OCR — instrukcja i ograniczenia.md.</p>
+<h2>Wymagane narzędzia</h2>
+<p>Android Studio z SDK35, platform-tools, Android Emulator; JDK17 dla Gradle. Wrapper projektu pobiera Gradle8.10. Node22+ i Java21+ tylko do testów Firestore; w wykonaniu użyto Node22.17 i Java24. Potrzebne miejsce na SDK, dwie maszyny wirtualne i cache Gradle. Pierwsze budowanie oraz instalacja narzędzi wymagają sieci.</p>
+<ol>
+<li>Skopiuj folder milestone7 w miejsce lokalne, otwórz w Android Studio i ustaw Gradle JDK17. SDK wskaż w IDE; nie kopiuj cudzego local.properties. Uruchom Gradle Sync.</li>
+<li>Device Manager → Create device. Utwórz API26 i API35 z Google APIs. Dla podstawowego demo wystarczy jeden emulator. Dwa urządzenia nie zapewniają grup bez brakującego backendu.</li>
+<li>Z terminala projektu: <code>.\gradlew.bat testDebugUnitTest lintDebug assembleDebug</code> albo Run w Android Studio. APK to wewnętrzny debug, nie wydanie Google Play.</li>
+<li>Instalując nad wcześniejszą wersją użyj tego samego klucza i <code>adb install -r</code>; nie używaj uninstall ani Clear storage. Na innym komputerze klucz debug może się różnić — wtedy istniejącej instalacji nie da się bezpiecznie nadpisać; nie kasuj jej historii. Użyj oddzielnego emulatora/pakietu testowego.</li>
+<li>Przy pierwszym uruchomieniu: Rozpocznij → sposób motywacji → ankieta → trzy propozycje → Zapisz mój plan. Dane w APK pozostają po restarcie.</li>
+<li>Przy czytaniu wpisz liczbę stron, wybierz zdjęcie aparatem lub galerią. Niepewny wynik pozwala ponowić próbę lub zapisać ręcznie. Aktualny OCR odczytuje tekst; przy śnie/krokach wybierz propozycję i potwierdź dzień. Nie potwierdza autentyczności ani przeczytania. Liczba stron jest deklarowana. Testowy korpus z licencjami: M6/testy-ml; nowe pomiary M7/evidence.</li>
+<li>Ustawienia → przypomnienia. Android13+: zezwól na powiadomienia lub sprawdź komunikat odmowy. Ustaw godzinę i Wyślij próbne przypomnienie. Realny harmonogram może się opóźnić przez oszczędzanie energii.</li>
+</ol>
+<h2>Firebase bez sekretów</h2>
+<p>Istniejący projekt: <code>pingwinek-c547c</code>, pakiet <code>pl.edu.pwr.penguin</code>, Firestore europe-central2, anonimowe logowanie. Administrator uruchamia <code>firebase login</code>; dane dostępu pozostają w lokalnym cache CLI. Nie przekazywać nikomu haseł ani pliku konta usługi. Publiczna konfiguracja klienta w M7/config/google-services.json ma identyfikatory aplikacji; nie nadaje uprawnień administracyjnych.</p>
+<p>Na własnym, nowym projekcie: utwórz projekt w konsoli, zaakceptuj warunki samodzielnie, włącz Authentication → Anonymous, utwórz bazę Firestore w uzgodnionym regionie, zarejestruj aplikację Android. Wdróż reguły M7/backend przez Firebase CLI na właściwy ID projektu. Nie włączaj trybu otwartych reguł ani rozliczeń tylko po to, aby ominąć niedokończoną integrację.</p>
+<p>Obecna aplikacja nie dołącza SDK ani pluginu google-services; samo włożenie JSON do app/ nie uruchamia grup. Konta użyte do testu chmury były tymczasowe i usunięte; nie ma utrzymywanych loginów do demo grupowego. Przygotowanie działających kont i pełnego demo wymaga ukończenia backendu oraz klienta.</p>
+<h2>Kontrola drugiej osoby — do wykonania</h2>
+<p>Osoba nieuczestnicząca w konfiguracji wykonuje punkty1–7 na czystym środowisku, zapisuje wersje narzędzi, przeszkody i wynik. Formularz: data ___, urządzenie/API ___, build ___, wynik ___, uwagi ___. <strong>Dotąd niewykonane.</strong></p>
+</section><section><h1>Studia przypadków</h1>
+<p>Przyjęto formę: kontekst → działanie → oczekiwanie → dowód → ograniczenie. Prowadzący nie podał innej interpretacji; zgodność tego formatu wymaga potwierdzenia.</p>
+<h2>1. Powrót do planowania bez utraty historii</h2>
+<p>Osoba ma zapisany wynik i chce zmienić cele. W Ustawieniach wybiera Dopasuj cele ponownie, w ankiecie zmienia sen, cofa się do sposobu motywacji i wraca. Odpowiedzi mają pozostać. Zatwierdzenie istniejących nawyków ustawia zmianę od następnego poniedziałku, bez zmiany dawnych punktów. M7 naprawia utratę draftów; UI02–03, NativeParityTest i Milestone7RulesTest sprawdzają to zachowanie. Nowo dodany, wcześniej nieobecny typ otrzymuje początkowy plan od razu; test odróżnia go od aktualizacji istniejącego.</p>
+<h2>2. Odczyt zdjęcia i decyzja użytkownika</h2>
+<p>Osoba podaje4 strony przy celu5 i dodaje zdjęcie tekstu. OCR wykrywa fragment, lecz nie potwierdza przeczytania; zapis daje8 pkt i status OCR_TEXT_DETECTED. Przy śnie7h30m propozycja wstawia7:30, a przy krokach8432 wybierana jest właściwa liczba spośród możliwych. Użytkownik musi potwierdzić, że podsumowanie dotyczy dzisiaj. Brak potwierdzenia lub zmiana na inną liczbę blokują status OCR, lecz pozostaje ręczny zapis. Pełny tekst można pokazać na żądanie; nie jest utrwalany w historii. Testy modelu, parsera i ViewModel opisuje raport OCR w M7/ocr. Testy syntetyczne nie dowodzą zgodności ze wszystkimi aplikacjami.</p>
+<h2>3. Brak internetu i restart</h2>
+<p>Wyłączona sieć w oddzielnym emulatorze, lokalny model, wpis czytania i snu, force-stop i ponowne otwarcie. Wyniki i kolejka pozostają. Po przywróceniu sieci wpisy nadal są WAITING_FOR_BACKEND: aplikacja uczciwie nie udaje wysyłki. UI09 i UI14 oraz Room reopen potwierdzają trwałość; brak faktycznej synchronizacji jest otwartym blokerem. Nie można z tego przypadku wnioskować o rozwiązywaniu konfliktów serwera.</p>
+<h2>4. Prywatność w prawdziwym Firestore</h2>
+<p>Trzy jednorazowe konta: dwa członków, jedno obce. Administrator tworzy wyłącznie dane próbne; odczyty i próby fałszywego zapisu wykonują tokeny klientów. Członek czyta projekcję grupy, partner nie czyta prywatnego wyniku, obcy nie czyta grupy, równoczesne fałszywe zapisy są blokowane, odebranie członkostwa odcina starą sesję. Dowód: M7/evidence/cloud-rules-trial.json,8 scenariuszy. Konta i fixtures usunięto w finally. Nie jest to dowód działającej pary w aplikacji Android.</p>
+<h2>5. Zapis przy zmianie dnia</h2>
+<p>Wstrzyknięty zegar: niedziela23:59:59 → poniedziałek00:00 w Europe/Warsaw. Zmiana celu5→10 ma wejść od poniedziałku; zapis4 stron ma przypisać poniedziałek i4 pkt. Regresja Milestone7RegressionTest sprawdza odświeżenie daty przed akcją, bez czekania na30-sekundowy ticker. Osobny test porównuje UTC i Warszawę. Brak uzgodnionej serwerowej strefy grupy pozostaje granicą lokalnej implementacji.</p>
+</section><section><h1>Demonstracja i przygotowanie obrony</h1>
+<p>Aktualizacja0.4: pokaż także podsumowanie kroków lub snu, wybór liczby, potwierdzenie dnia i rozwijany tekst. Stare nagranie lokalne przedstawia RC1; nowe zrzuty OCR są w M7/ocr/ui/.</p>
+<h2>Przebieg 5–7 minut</h2>
+<ol>
+<li>Problem i zakres: osoba budująca trzy nawyki, lokalne funkcje działają, grupa pozostaje do wdrożenia. Nie przedstawiaj animowanej maskotki jako potwierdzonego wspólnego stanu.</li>
+<li>Czysta aplikacja testowa: sposób motywacji, ankieta, trzy cele. Cofnij i wróć, aby pokazać zachowanie odpowiedzi.</li>
+<li>Czytanie: wpisz4 strony, otwórz aparat, anuluj, pokaż zachowaną liczbę. Wybierz czytelną stronę z tekstem z galerii. Przy niepewności pokaż wskazówki i ręczny zapis. Nie obiecuj konkretnego wyniku na losowym zdjęciu.</li>
+<li>Historia:8 punktów i jawny status ręczny. Archiwizacja z potwierdzeniem zachowuje wpis. Tryb dzień/noc.</li>
+<li>Offline: na urządzeniu testowym wyłącz sieć, otwórz ponownie. Wpisy pozostają; po włączeniu sieci nie ogłaszaj synchronizacji — kolejka nadal oczekuje.</li>
+<li>Ustawienia: godzina przypomnienia, zgoda, próbne „Chwila na Twoje nawyki”. Wyjaśnij opóźnienia WorkManager.</li>
+<li>Raport M7: wyniki testów i realne reguły Firestore. Zakończ planem brakującego backendu oraz ograniczeniami pilotażu ML.</li>
+</ol>
+<h2>Dwa urządzenia — warunek niewykonany</h2>
+<p>API26 i35 posłużyły do testów zgodności, nie do parowania. Pełne wymagane demo: dwa konta → zaproszenie → para → niezależne wyniki → wspólny stan → offline → reconnect, wymaga ukończenia O01. Nie zastępuj tego dwoma niezależnymi listami ani przełącznikiem scenariuszy HTML. Po wdrożeniu powtórz test obcego konta i równoczesnych wpisów w rzeczywistej usłudze.</p>
+<h2>Plan awaryjny</h2>
+<p>Zrzuty z wykonanych testów w demo/ oraz M7/evidence/api*/. Lokalne nagranie, jeśli obecne w demo/, pokazuje tylko działający zakres lokalny. Przy niedostępnym aparacie pokaż galerię lub ręczny wpis. Przy niedostępnej sieci ML bundled i Room nadal działają. Przy błędzie emulatora użyj nagrania i raportu; nie deklaruj wtedy sprawdzenia na żywo.</p>
+<h2>Pytania, na które trzeba umieć odpowiedzieć</h2>
+<ul>
+<li>Dlaczego OCR nie dowodzi czytania i dlaczego nie liczymy stron ze zdjęcia?</li>
+<li>Jak oddzielamy błędy OCR od błędów parsera? Dlaczego syntetyczne próby nie wystarczają do oceny wszystkich aplikacji? Historyczne1/3 dotyczy Paper, nie OCR.</li>
+<li>Jak indeks i transakcja Room zapobiegają podwójnemu wpisowi?</li>
+<li>Co stanie się o północy, przy zmianie strefy i przy zmianie celu?</li>
+<li>Dlaczego outbox bez konsumenta nie oznacza synchronizacji?</li>
+<li>Które dane są prywatne, a które ma otrzymać grupa? Kto publikuje projekcję?</li>
+<li>Dlaczego klient nie może sam zmieniać zdrowia ani punktów w chmurze?</li>
+<li>Dlaczego wybrana godzina powiadomienia może być opóźniona?</li>
+<li>Które funkcje są tylko planowane i co blokuje odbiór MVP?</li>
+</ul>
+<h2>Lista przed oddaniem</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Prowadzący potwierdził termin, format plików i interpretację case studies (na razie nie podał).</li>
+<li><input disabled="" type="checkbox"> Inna osoba wykonała instrukcję od zera i wpisała wynik.</li>
+<li><input disabled="" type="checkbox"> Osoby prezentujące rozumieją własny kod i ograniczenia; próba czasowa wykonana.</li>
+<li><input disabled="" type="checkbox"> Domknięto natywne konta/grupy/backend, a pełny scenariusz dwóch urządzeń przeszedł.</li>
+<li><input disabled="" type="checkbox"> Wykonano próbę na fizycznym telefonie i własnych zdjęciach.</li>
+<li><input disabled="" type="checkbox"> Sprawdzono ostateczny pakiet, sumy SHA256, brak sekretów i niedziałających odnośników.</li>
+</ul>
+<p>Przegląd kodu przez AI wykonano w M7 w zakresie daty, zapisu Room, draftów, UI, reguł i ML; znalezione poprawki mają testy. Nie zastępuje to zrozumienia i przeglądu przez zespół. Nie przypisano prac do osób na życzenie użytkowniczki.</p>
+</section><section class="uml"><h1>UML: przypadki uzycia</h1><img src="diagramy/01-przypadki-uzycia.svg" alt="Diagram UML"></section><section class="uml"><h1>UML: model danych</h1><img src="diagramy/02-model-danych.svg" alt="Diagram UML"></section><section class="uml"><h1>UML: sekwencja zdjecia</h1><img src="diagramy/03-sekwencja-zdjecia.svg" alt="Diagram UML"></section><section class="uml"><h1>UML: aktywnosc synchronizacji</h1><img src="diagramy/04-aktywnosc-synchronizacji.svg" alt="Diagram UML"></section></html>

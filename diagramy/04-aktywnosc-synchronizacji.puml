@@ -1,0 +1,23 @@
+@startuml
+start
+:Użytkownik zapisuje wynik;
+:Room: wynik i PendingOperation\nw jednej transakcji;
+:Status LOCAL_ONLY / WAITING_FOR_BACKEND;
+if (Wysyłający backend i klient gotowe?) then (nie — stan obecny)
+:Zachowaj kolejkę po restarcie;
+:Po powrocie sieci nadal oczekuj,\nnie pokazuj potwierdzonej synchronizacji;
+stop
+else (tak — plan)
+partition "NIEWDROŻONE" {
+:Uwierzytelnij konto;
+:Wyślij komendę z idempotency key;
+:Serwer waliduje właściciela, datę,\nunikalność i punkty;
+if (Potwierdzono?) then (tak)
+:Zaktualizuj projekcję grupy i potwierdź outbox;
+else (nie)
+:Błąd lub retry bez podwójnego punktowania;
+endif
+}
+stop
+endif
+@enduml

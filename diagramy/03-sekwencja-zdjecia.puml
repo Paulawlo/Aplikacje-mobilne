@@ -1,0 +1,25 @@
+@startuml
+actor Użytkownik as U
+participant Compose as UI
+participant PenguinViewModel as VM
+participant "Aparat / galeria" as Camera
+participant "OcrAnalyzer / ML Kit" as ML
+database Room
+U -> UI : liczba stron
+UI -> VM : preparePhoto(amount)
+VM -> Camera : URI FileProvider / wybór dokumentu
+Camera --> VM : zdjęcie albo anulowanie
+alt anulowanie
+VM --> UI : zachowaj liczbę, pokaż komunikat
+else plik
+VM -> ML : analyze(file)
+ML --> VM : POSITIVE / NEGATIVE / UNCERTAIN / ERROR
+VM -> VM : usuń kopię zdjęcia, sprawdź datę
+VM --> UI : prosty komunikat i opcje zapisu
+U -> UI : zatwierdź (albo zapisz ręcznie)
+UI -> VM : saveEntry
+VM -> Room : transakcja wpis + outbox + evidence
+Room --> VM : zapis / duplikat
+VM --> UI : historia i punkty lokalne
+end
+@enduml
