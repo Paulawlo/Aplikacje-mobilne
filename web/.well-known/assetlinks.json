@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "pl.edu.pwr.penguin",
+      "sha256_cert_fingerprints": [
+        "1C:F0:7A:62:D7:1F:71:F3:13:8C:20:6F:26:F3:C1:88:D5:11:F9:8F:E3:92:FD:CB:D1:59:90:56:43:28:75:E6"
+      ]
+    }
+  }
+]

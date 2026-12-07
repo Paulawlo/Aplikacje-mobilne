@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "scope": "Repository test commands; local Firestore emulator only",
+  "historicalRc1": {
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "rules": "tests/firestore/fixtures/firestore-rc1.rules"
+  },
+  "currentGroups": {
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "rules": "backend/firestore.rules"
+  },
+  "productionDeployPerformed": false
+}

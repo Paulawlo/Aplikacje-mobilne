@@ -1,0 +1,11 @@
+{
+  "project": "pingwinek-c547c",
+  "billingEnabled": false,
+  "release": {
+    "displayVersion": "0.5.0-groups",
+    "buildVersion": "5",
+    "createTime": "2026-12-05T22:57:03.313091Z"
+  },
+  "hostingUrl": "https://pingwinek-c547c.web.app",
+  "testerSignup": "https://appdistribution.firebase.dev/i/388515ffe74bed29"
+}

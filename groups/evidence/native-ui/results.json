@@ -1,0 +1,11 @@
+[
+  "TestA-deep-link-preserved",
+  "TestA-registration",
+  "native-group-create",
+  "native-invite-code",
+  "TestB-deep-link-preserved",
+  "TestB-registration",
+  "native-second-device-join",
+  "native-first-device-live-membership",
+  "native-auth-and-group-after-restart"
+]

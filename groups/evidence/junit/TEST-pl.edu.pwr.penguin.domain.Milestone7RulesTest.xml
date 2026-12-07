@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pl.edu.pwr.penguin.domain.Milestone7RulesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T22:54:08" hostname="PAULINA_LAPTOP" time="0.004">
+  <properties/>
+  <testcase name="sickPairUsesWorstMemberAndExactBoundary" classname="pl.edu.pwr.penguin.domain.Milestone7RulesTest" time="0.001"/>
+  <testcase name="completedHistoryIsUnaffectedByNextMondayGoalChange" classname="pl.edu.pwr.penguin.domain.Milestone7RulesTest" time="0.0"/>
+  <testcase name="m1PairExamplesRequireBothPeopleAtWeeklyThreshold" classname="pl.edu.pwr.penguin.domain.Milestone7RulesTest" time="0.0"/>
+  <testcase name="thresholdsUseUnroundedTotalAndRejectInvalidInput" classname="pl.edu.pwr.penguin.domain.Milestone7RulesTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

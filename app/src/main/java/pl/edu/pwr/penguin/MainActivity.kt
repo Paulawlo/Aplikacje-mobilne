@@ -41,8 +41,10 @@ override fun attachBaseContext(newBase:Context){
     val config=Configuration(newBase.resources.configuration).apply{setLocale(Locale.forLanguageTag("pl"))}
     super.attachBaseContext(newBase.createConfigurationContext(config))
 }
-override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{
+override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);GroupLinks.receive(this,intent.data)}
+override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);GroupLinks.receive(this,intent.data);setContent{
     val vm:PenguinViewModel=viewModel()
+    LaunchedEffect(GroupLinks.pendingCode){if(GroupLinks.pendingCode.isNotBlank())vm.navigate(Screen.GROUP)}
     PenguinTheme(vm.settings.dark){
         val background=MaterialTheme.colorScheme.background
         SideEffect{
@@ -95,7 +97,7 @@ fun habitColor(type:HabitType)=when(type){HabitType.READING->Rose;HabitType.SLEE
                 Screen.EDIT->EditHabit(vm)
                 Screen.ENTRY->EntryScreen(vm,onCamera={amount->vm.preparePhoto(amount)?.let{uri->try{camera.launch(uri)}catch(_:ActivityNotFoundException){vm.cancelPhoto("Brak aplikacji aparatu. Wybierz galerię.")}catch(_:Exception){vm.cancelPhoto("Nie udało się otworzyć aparatu.")}}},onGallery={amount->if(vm.preparePhoto(amount)!=null){try{gallery.launch(arrayOf("image/*"))}catch(_:Exception){vm.cancelPhoto("Nie udało się otworzyć galerii.")}}})
                 Screen.HISTORY->History(vm)
-                Screen.GROUP->GroupScreen()
+                Screen.GROUP->GroupsScreen()
                 Screen.SETTINGS->SettingsScreen(vm)
                 Screen.MOTIVATION->Motivation(vm)
                 Screen.SURVEY,Screen.GOALS->PlanScreen(vm)

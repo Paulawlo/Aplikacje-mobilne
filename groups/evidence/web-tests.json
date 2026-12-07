@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "invitation-code",
+    "signup-url",
+    "app-intent",
+    "ocr-candidates",
+    "ocr-requires-choice",
+    "ocr-requires-day",
+    "ocr-history",
+    "qr-rendered",
+    "capacity-limit",
+    "night-theme",
+    "session-preserved",
+    "mobile-no-horizontal-overflow",
+    "no-javascript-errors"
+  ],
+  "errors": []
+}

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "two-real-email-accounts",
+    "create-group",
+    "join-atomic",
+    "membership-realtime-two-clients",
+    "other-profile-private",
+    "promote-admin",
+    "leave-revokes-read",
+    "last-member-leave"
+  ],
+  "cleanup": "complete"
+}

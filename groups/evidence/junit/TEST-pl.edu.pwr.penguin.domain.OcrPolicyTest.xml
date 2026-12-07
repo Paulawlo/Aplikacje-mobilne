@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pl.edu.pwr.penguin.domain.OcrPolicyTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T22:54:08" hostname="PAULINA_LAPTOP" time="0.117">
+  <properties/>
+  <testcase name="textIsNotProofOfReadingAndEmptyIsNotAnError" classname="pl.edu.pwr.penguin.domain.OcrPolicyTest" time="0.043"/>
+  <testcase name="durationInputPreservesMinutesExactly" classname="pl.edu.pwr.penguin.domain.OcrPolicyTest" time="0.003"/>
+  <testcase name="polishEnglishAndGroupedSteps" classname="pl.edu.pwr.penguin.domain.OcrPolicyTest" time="0.031"/>
+  <testcase name="rejectsSleepStagesGoalsBedtimesAndInvalidDurations" classname="pl.edu.pwr.penguin.domain.OcrPolicyTest" time="0.013"/>
+  <testcase name="keepsAmbiguousChoicesAndDeduplicates" classname="pl.edu.pwr.penguin.domain.OcrPolicyTest" time="0.003"/>
+  <testcase name="neverGuessesAnUnlabelledNumber" classname="pl.edu.pwr.penguin.domain.OcrPolicyTest" time="0.001"/>
+  <testcase name="supportsStepAbbreviationsButNotFractionalSteps" classname="pl.edu.pwr.penguin.domain.OcrPolicyTest" time="0.002"/>
+  <testcase name="excludesTargetsClocksDatesAndDistance" classname="pl.edu.pwr.penguin.domain.OcrPolicyTest" time="0.003"/>
+  <testcase name="sleepDurationsAndTotalClock" classname="pl.edu.pwr.penguin.domain.OcrPolicyTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

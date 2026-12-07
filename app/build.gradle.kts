@@ -12,8 +12,8 @@ android {
         applicationId = providers.gradleProperty("penguinApplicationId").orElse("pl.edu.pwr.penguin").get()
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.4.0-ocr"
+        versionCode = 5
+        versionName = "0.5.0-groups"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
@@ -25,6 +25,10 @@ android {
 }
 
 dependencies {
+    implementation(platform("com.google.firebase:firebase-bom:34.0.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.zxing:core:3.5.3")
     val composeBom = platform("androidx.compose:compose-bom:2024.09.00")
     implementation(composeBom)
     implementation("androidx.activity:activity-compose:1.9.3")

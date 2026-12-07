@@ -1,26 +1,110 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function owner(userId) { return signedIn() && request.auth.uid == userId; }
-    function member(groupId) {
-      return signedIn() && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
-    }
-    match /users/{userId} {
-      allow read: if owner(userId);
-      allow write: if false;
-      match /{document=**} {
-        allow read: if owner(userId);
-        allow write: if false;
-      }
-    }
-    match /groups/{groupId} {
-      allow read: if member(groupId);
-      allow write: if false;
-      match /{document=**} {
-        allow read: if member(groupId);
-        allow write: if false;
-      }
-    }
+ match /databases/{database}/documents {
+  function signed() { return request.auth != null && request.auth.token.email is string; }
+  function own(uid) { return signed() && uid==request.auth.uid; }
+  function userPath() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+  function groupPath(gid) { return /databases/$(database)/documents/groups/$(gid); }
+  function invitePath(hash) { return /databases/$(database)/documents/groupInvites/$(hash); }
+  function validName(name) {return name is string && name.size()>0 && name.size()<=40;}
+  function validId(id) {return id is string && id.matches('[A-Za-z0-9_-]{1,128}');}
+  function hashId(hash) {return hash is string && hash.matches('[a-f0-9]{64}');}
+  function openInvite(data) {return data.usedBy==null && data.usedAt==null && request.time < data.createdAt+duration.value(24,'h');}
+  function member(gid) {return signed() && request.auth.uid in get(groupPath(gid)).data.memberIds;}
+  function admin(gid) {return member(gid) && request.auth.uid in get(groupPath(gid)).data.adminIds;}
+  function preview(gid) {
+   let profile=get(userPath()).data;
+   let invite=get(invitePath(profile.pendingInviteHash)).data;
+   return signed() && profile.groupId==null && hashId(profile.pendingInviteHash) && invite.groupId==gid && openInvite(invite);
   }
+  function consumedInvite(gid) {
+   let before=get(userPath()).data;
+   let invite=get(invitePath(before.pendingInviteHash)).data;
+   let after=getAfter(invitePath(before.pendingInviteHash)).data;
+   return before.groupId==null && hashId(before.pendingInviteHash) && invite.groupId==gid && openInvite(invite)
+    && after.usedBy==request.auth.uid && after.usedAt==request.time;
+  }
+  function validGroup(data) {
+   return data.keys().hasOnly(['name','memberIds','memberNames','adminIds','createdAt','timeZoneId'])
+    && validName(data.name) && data.memberIds is list && data.memberIds.size()>=1 && data.memberIds.size()<=4
+    && data.memberIds.toSet().size()==data.memberIds.size() && data.memberNames is map
+    && data.memberNames.keys().hasOnly(data.memberIds) && data.memberNames.size()==data.memberIds.size()
+    && data.adminIds is list && data.adminIds.size()>=1 && data.adminIds.toSet().size()==data.adminIds.size()
+    && data.adminIds.hasOnly(data.memberIds) && data.createdAt is timestamp && data.timeZoneId is string && data.timeZoneId.size()<=64;
+  }
+  match /users/{uid} {
+   function validProfile(data) {return data.keys().hasOnly(['displayName','groupId','pendingInviteHash']) && validName(data.displayName)
+    && (data.groupId==null || validId(data.groupId)) && (data.pendingInviteHash==null || hashId(data.pendingInviteHash));}
+   function joins() {
+    let gid=request.resource.data.groupId;
+    let group=getAfter(groupPath(gid)).data;
+    return resource.data.groupId==null && validId(gid) && request.resource.data.pendingInviteHash==null
+     && request.auth.uid in group.memberIds
+     && ((!exists(groupPath(gid)) && group.memberIds==[uid] && group.adminIds==[uid]) || consumedInvite(gid));
+   }
+   function leaves() {
+    let gid=resource.data.groupId;
+    return validId(gid) && request.resource.data.groupId==null && request.resource.data.pendingInviteHash==null
+     && (!existsAfter(groupPath(gid)) || !(uid in getAfter(groupPath(gid)).data.memberIds));
+   }
+   allow get: if own(uid);
+   allow list: if false;
+   allow create: if own(uid) && validProfile(request.resource.data) && request.resource.data.groupId==null && request.resource.data.pendingInviteHash==null;
+   allow update: if own(uid) && validProfile(request.resource.data)
+    && (request.resource.data.groupId==resource.data.groupId || joins() || leaves());
+   allow delete: if false;
+   match /{document=**} {allow read: if own(uid);allow write: if false;}
+  }
+  match /groups/{gid} {
+   function joins() {
+    let uid=request.auth.uid;
+    return !(uid in resource.data.memberIds) && resource.data.memberIds.size()<4
+     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds','memberNames'])
+     && request.resource.data.memberIds==resource.data.memberIds.concat([uid])
+     && request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys().hasOnly([uid])
+     && request.resource.data.memberNames[uid]==getAfter(userPath()).data.displayName
+     && getAfter(userPath()).data.groupId==gid && consumedInvite(gid);
+   }
+   function leaves() {
+    let uid=request.auth.uid;
+    return uid in resource.data.memberIds && resource.data.memberIds.size()>1
+     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds','memberNames','adminIds'])
+     && request.resource.data.memberIds==resource.data.memberIds.removeAll([uid])
+     && request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys().hasOnly([uid])
+     && request.resource.data.adminIds==resource.data.adminIds.removeAll([uid]) && getAfter(userPath()).data.groupId==null;
+   }
+   function renamesSelf() {
+    let uid=request.auth.uid;
+    return uid in resource.data.memberIds && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberNames'])
+     && request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys().hasOnly([uid])
+     && request.resource.data.memberNames[uid]==getAfter(userPath()).data.displayName;
+   }
+   allow get: if member(gid) || preview(gid);
+   allow list: if signed() && request.auth.uid in resource.data.memberIds;
+   allow create: if signed() && validId(gid) && validGroup(request.resource.data)
+    && get(userPath()).data.groupId==null && getAfter(userPath()).data.groupId==gid
+    && request.resource.data.memberIds==[request.auth.uid] && request.resource.data.adminIds==[request.auth.uid]
+    && request.resource.data.memberNames[request.auth.uid]==getAfter(userPath()).data.displayName && request.resource.data.createdAt==request.time;
+   allow update: if signed() && validGroup(request.resource.data) && (joins() || leaves() || renamesSelf()
+    || (request.auth.uid in resource.data.adminIds && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['adminIds'])));
+   allow delete: if signed() && resource.data.memberIds==[request.auth.uid] && getAfter(userPath()).data.groupId==null;
+   match /{document=**} {allow read,write: if false;}
+  }
+  match /groupInvites/{hash} {
+   allow get: if signed() && hashId(hash);
+   allow list: if signed() && resource.data.createdBy==request.auth.uid && request.query.limit<=30;
+   allow create: if signed() && hashId(hash) && request.resource.data.keys().hasOnly(['groupId','createdBy','createdAt','usedBy','usedAt'])
+    && validId(request.resource.data.groupId) && admin(request.resource.data.groupId)
+    && request.resource.data.createdBy==request.auth.uid && request.resource.data.createdAt==request.time
+    && request.resource.data.usedBy==null && request.resource.data.usedAt==null;
+   allow update: if signed() && openInvite(resource.data)
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy','usedAt'])
+    && request.resource.data.usedBy==request.auth.uid && request.resource.data.usedAt==request.time
+    && get(userPath()).data.pendingInviteHash==hash && get(userPath()).data.groupId==null
+    && getAfter(userPath()).data.groupId==resource.data.groupId
+    && request.auth.uid in getAfter(groupPath(resource.data.groupId)).data.memberIds
+    && !(request.auth.uid in get(groupPath(resource.data.groupId)).data.memberIds);
+   allow delete: if signed() && resource.data.createdBy==request.auth.uid;
+  }
+ }
 }

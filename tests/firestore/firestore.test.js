@@ -6,7 +6,7 @@ import {doc,getDoc,setDoc,deleteDoc,updateDoc,collection,getDocs} from 'firebase
 
 let env;
 before(async()=>{
-  env=await initializeTestEnvironment({projectId:'demo-pingwinek-m7',firestore:{rules:readFileSync(new URL('../../backend/firestore.rules',import.meta.url),'utf8')}});
+  env=await initializeTestEnvironment({projectId:'demo-pingwinek-m7',firestore:{rules:readFileSync(new URL('./fixtures/firestore-rc1.rules',import.meta.url),'utf8')}});
   await env.clearFirestore();
   await env.withSecurityRulesDisabled(async context=>{
     const db=context.firestore();

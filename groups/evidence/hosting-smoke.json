@@ -1,0 +1,20 @@
+{
+  "/": {
+    "status": 200,
+    "matches_local": true,
+    "content_type": "text/html; charset=utf-8",
+    "referrer_policy": "no-referrer"
+  },
+  "/dolacz": {
+    "status": 200,
+    "matches_local": true,
+    "content_type": "text/html; charset=utf-8",
+    "referrer_policy": "no-referrer"
+  },
+  "/.well-known/assetlinks.json": {
+    "status": 200,
+    "matches_local": true,
+    "content_type": "application/json",
+    "referrer_policy": "no-referrer"
+  }
+}

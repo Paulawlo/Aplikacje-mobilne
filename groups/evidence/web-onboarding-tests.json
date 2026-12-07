@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "survey-after-motivation",
+    "proposed-goals",
+    "three-habits-created",
+    "replan-preserves-three-habits",
+    "replan-preserves-history",
+    "no-errors"
+  ],
+  "errors": []
+}
