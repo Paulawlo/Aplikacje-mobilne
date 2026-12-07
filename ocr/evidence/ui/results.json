@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "OCR-UI01-onboarding",
+    "status": "PASS"
+  },
+  {
+    "scenario": "OCR-UI02-galeria-i-wiele-wynikow",
+    "status": "PASS"
+  },
+  {
+    "scenario": "OCR-UI03-podglad-tekstu",
+    "status": "PASS"
+  },
+  {
+    "scenario": "OCR-UI04-status-i-liczba",
+    "status": "PASS"
+  },
+  {
+    "scenario": "OCR-UI05-czas-snu",
+    "status": "PASS"
+  },
+  {
+    "scenario": "OCR-UI06-reczny-zapis-nadal-dziala",
+    "status": "PASS"
+  },
+  {
+    "scenario": "OCR-UI07-tekst-strony",
+    "status": "PASS"
+  },
+  {
+    "scenario": "OCR-UI08-uczciwy-status-czytania",
+    "status": "PASS"
+  },
+  {
+    "scenario": "OCR-UI09-restart-zachowuje-historie",
+    "status": "PASS"
+  }
+]

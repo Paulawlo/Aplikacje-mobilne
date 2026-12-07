@@ -12,8 +12,8 @@ android {
         applicationId = providers.gradleProperty("penguinApplicationId").orElse("pl.edu.pwr.penguin").get()
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.3.0-rc1"
+        versionCode = 4
+        versionName = "0.4.0-ocr"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
@@ -41,6 +41,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("com.google.mlkit:image-labeling:17.0.9")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")

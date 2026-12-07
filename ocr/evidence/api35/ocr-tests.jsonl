@@ -1,0 +1,4 @@
+{"fixture":"blank","type":"READING","decision":"NEGATIVE","text":"","elapsedMs":2672,"model":"mlkit-text-recognition-16.0.1-bundled"}
+{"fixture":"steps","type":"STEPS","decision":"POSITIVE","text":"Steps\n8432\nGoal 10 000\n6.4 km","elapsedMs":2591,"model":"mlkit-text-recognition-16.0.1-bundled"}
+{"fixture":"reading","type":"READING","decision":"POSITIVE","text":"To jest tekst z mojej ksiazki.\nCzytam dzisiaj kolejny rozdzial.\nMaly krok ma znaczenie.","elapsedMs":2813,"model":"mlkit-text-recognition-16.0.1-bundled"}
+{"fixture":"sleep","type":"SLEEP","decision":"POSITIVE","text":"Total sleep\n7h 30m\nREM 1h 20m\nGoal 8h","elapsedMs":2782,"model":"mlkit-text-recognition-16.0.1-bundled"}

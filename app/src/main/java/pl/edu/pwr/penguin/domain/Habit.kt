@@ -25,6 +25,16 @@ data class Habit(
 data class HabitEntry(val habitId: String, val date: LocalDate, val amount: Double, val points: Double, val source: String, val verificationStatus: String = "TEST", val syncStatus: String = "LOCAL", val habitName: String = "", val habitUnit: String = "")
 
 object HabitRules {
+    fun parseAmount(type: HabitType, text: String): Double? {
+        val value=text.trim().replace(',','.')
+        if(type==HabitType.SLEEP && ':' in value) {
+            val match=Regex("(\\d{1,2}):(\\d{2})").matchEntire(value) ?: return null
+            val minute=match.groupValues[2].toInt()
+            if(minute>=60)return null
+            return (match.groupValues[1].toInt()+minute/60.0).takeIf {it<=24}
+        }
+        return value.toDoubleOrNull()
+    }
     fun isValid(name: String, type: HabitType, goal: Double, days: Set<DayOfWeek>): Boolean =
         name.isNotBlank() && name.trim().length <= 60 && goal.isFinite() && goal > 0 &&
             (type != HabitType.SLEEP || goal in 6.0..24.0) && days.isNotEmpty()

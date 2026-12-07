@@ -9,6 +9,9 @@ data class PhotoAnalysis(
     val problem: String? = null,
     val model: String = "mlkit-image-labeling-17.0.9-bundled",
     val policy: String = PaperPolicy.VERSION,
+    val engine: String = "LABELS",
+    val recognizedText: String = "",
+    val candidates: List<OcrCandidate> = emptyList(),
 )
 
 /** Detects paper only. It never asserts that a book was read or counts pages. */

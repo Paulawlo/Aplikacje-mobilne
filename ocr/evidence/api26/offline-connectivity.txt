@@ -1,0 +1,66 @@
+NetworkFactories for: TelephonyNetworkFactory[0] PhoneSwitcherNetworkRequstListener WIFI_UT WIFI
+
+Active default network: none
+
+Current Networks:
+
+Network Requests:
+  uid/pid:10013/2011 NetworkRequest [ LISTEN id=6, [ Capabilities: NOT_RESTRICTED] ]
+  uid/pid:1000/1629 NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:10029/1733 NetworkRequest [ LISTEN id=5, [] ]
+  uid/pid:10076/3161 NetworkRequest [ LISTEN id=7, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+  uid/pid:1000/4284 NetworkRequest [ LISTEN id=8, [ Transports: WIFI] ]
+  uid/pid:1000/1629 NetworkRequest [ LISTEN id=4, [ Transports: CELLULAR|WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:1000/1629 NetworkRequest [ TRACK_DEFAULT id=3, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:1000/1629 NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  
+mLegacyTypeTracker:
+  Supported types: 0 1 2 3 4 5 10 11 12 13 14 15 17
+  Current state:
+
+mNetTransitionWakeLock: currently held, last requested for NetworkAgentInfo [WIFI () - 100]
+
+Tethering:
+  Configuration:
+    tetherableUsbRegexs: []
+    tetherableWifiRegexs: []
+    tetherableBluetoothRegexs: []
+    isDunRequired: false
+    preferredUpstreamIfaceTypes: [MOBILE, WIFI, MOBILE_HIPRI, BLUETOOTH, ETHERNET]
+    dhcpRanges: [192.168.42.2, 192.168.42.254, 192.168.43.2, 192.168.43.254, 192.168.44.2, 192.168.44.254, 192.168.45.2, 192.168.45.254, 192.168.46.2, 192.168.46.254, 192.168.47.2, 192.168.47.254, 192.168.48.2, 192.168.48.254, 192.168.49.2, 192.168.49.254]
+    defaultIPv4DNS: [8.8.4.4, 8.8.8.8]
+  Tether state:
+    Upstream wanted: false
+  Log:
+    12-05 22:34:34.899 - MARK constructed
+    12-05 22:34:37.363 - wlan0 is not a tetherable iface, ignoring
+    12-05 22:34:37.373 - wlan0 is not a tetherable iface, ignoring
+
+Packet keepalives:
+
+Bad Wi-Fi avoidance: unrestricted
+
+
+mValidationLogs (most recent first):
+100 - "AndroidWifi"
+  12-05 22:34:37.766 - PROBE_DNS www.google.com 89ms OK 142.251.155.119,142.251.157.119,142.251.153.119,142.251.156.119,142.251.152.119,142.251.154.119,142.251.151.119,142.251.150.119
+  12-05 22:34:37.916 - PROBE_DNS connectivitycheck.gstatic.com 240ms OK 142.251.150.120
+  12-05 22:34:37.976 - PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=57ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 21:34:48 GMT], X-Android-Received-Millis=[1796506477975], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796506477945]}
+  12-05 22:34:38.104 - PROBE_HTTPS https://www.google.com/generate_204 time=223ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 21:34:48 GMT], X-Android-Received-Millis=[1796506478103], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796506478035]}
+  12-05 22:40:20.051 - PROBE_DNS www.google.com 8ms FAIL
+  12-05 22:40:20.052 - PROBE_DNS connectivitycheck.gstatic.com 9ms FAIL
+  12-05 22:40:20.056 - PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probably not a portal: exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+  12-05 22:40:20.060 - PROBE_HTTPS https://www.google.com/generate_204 Probably not a portal: exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+  12-05 22:40:20.060 - PROBE_FALLBACK http://www.google.com/gen_204 Probably not a portal: exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+
+mNetworkRequestInfoLogs (most recent first):
+  12-05 22:40:17.048 - REGISTER uid/pid:1000/4284 NetworkRequest [ LISTEN id=8, [ Transports: WIFI] ]
+  12-05 22:34:49.369 - REGISTER uid/pid:10076/3161 NetworkRequest [ LISTEN id=7, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+  12-05 22:34:41.186 - REGISTER uid/pid:10013/2011 NetworkRequest [ LISTEN id=6, [ Capabilities: NOT_RESTRICTED] ]
+  12-05 22:34:30.222 - REGISTER uid/pid:10029/1733 NetworkRequest [ LISTEN id=5, [] ]
+  12-05 22:34:36.599 - REGISTER uid/pid:1000/1629 NetworkRequest [ LISTEN id=4, [ Transports: CELLULAR|WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  12-05 22:34:36.162 - REGISTER uid/pid:1000/1629 NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  12-05 22:34:35.155 - REGISTER uid/pid:1000/1629 NetworkRequest [ TRACK_DEFAULT id=3, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  12-05 22:34:34.892 - REGISTER uid/pid:1000/1629 NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+
+mNetworkInfoBlockingLogs (most recent first):

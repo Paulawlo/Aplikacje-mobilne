@@ -1,0 +1,17 @@
+{
+  "version": "0.4.0-ocr",
+  "unitTests": 26,
+  "instrumentation": {
+    "api26": 21,
+    "api35": 21
+  },
+  "offlineConfirmed": [
+    26,
+    35
+  ],
+  "uiCheckpoints": 9,
+  "schemaVersion": 2,
+  "userDataPreserved": true,
+  "universalScreenshotCompatibilityClaimed": false,
+  "fullMvpAccepted": false
+}

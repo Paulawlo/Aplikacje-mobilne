@@ -28,7 +28,7 @@ class PenguinViewModel @JvmOverloads constructor(application: Application, priva
     private val clock: Clock = Clock.systemDefaultZone()) : AndroidViewModel(application) {
     private val dao = PenguinDatabase.get(application).habitDao()
     private val files = PhotoFiles(application)
-    private val analyzer = PaperAnalyzer()
+    private val analyzer = OcrAnalyzer()
     private var analysisJob: Job? = null
     private val preferences = LocalSettings(application)
     var settings by mutableStateOf(preferences.read()); private set
@@ -155,7 +155,7 @@ class PenguinViewModel @JvmOverloads constructor(application: Application, priva
     private fun validEntry(text: String): Pair<Habit, Double>? {
         refreshDay()
         val habit = selected ?: return null
-        val amount = text.replace(',', '.').toDoubleOrNull()
+        val amount = HabitRules.parseAmount(habit.type,text)
         if (amount == null || !HabitRules.validAmount(habit.type, amount) || (habit.type != HabitType.SLEEP && amount % 1.0 != 0.0)) {
             error = "Podaj poprawny wynik. Strony i kroki wpisz w całości; sen od 0 do 24 godzin."; return null
         }
@@ -165,8 +165,7 @@ class PenguinViewModel @JvmOverloads constructor(application: Application, priva
     }
     fun preparePhoto(text: String): Uri? {
         if (busy || capturing || analyzing) return null
-        val (habit, _) = validEntry(text) ?: return null
-        if (habit.type != HabitType.READING) return null
+        val (habit, _) = validEntry(if(selected?.type==HabitType.READING) text else "0") ?: return null
         analysis = null; error = null
         return try {
             val file = files.create()
@@ -193,13 +192,14 @@ class PenguinViewModel @JvmOverloads constructor(application: Application, priva
         analysisJob = viewModelScope.launch {
             try {
                 if (gallery != null) files.copyFrom(gallery, file)
-                val result = analyzer.analyze(file)
+                val type=habits.find {it.id==habitId}?.type ?: return@launch
+                val result = analyzer.analyze(file,type)
                 refreshDay()
                 if (screen == Screen.ENTRY && selectedId == habitId && today == date) analysis = AnalysisSnapshot(habitId, date, result)
                 else error = "Dzień lub nawyk się zmienił. Dodaj nowe zdjęcie."
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
-                if (screen == Screen.ENTRY && selectedId == habitId) analysis = AnalysisSnapshot(habitId, date, PhotoAnalysis(PhotoDecision.ERROR, problem="Nie udało się odczytać zdjęcia. Wybierz inny plik lub zapisz wynik ręcznie."))
+                if (screen == Screen.ENTRY && selectedId == habitId) analysis = AnalysisSnapshot(habitId, date, PhotoAnalysis(PhotoDecision.ERROR, problem="Nie udało się odczytać zdjęcia. Wybierz inny plik lub zapisz wynik ręcznie.",model=OcrPolicy.MODEL,policy=OcrPolicy.VERSION,engine="OCR"))
             } finally {
                 files.delete(path)
                 runCatching { getApplication<Application>().revokeUriPermission(FileProvider.getUriForFile(getApplication(), "${getApplication<Application>().packageName}.fileprovider", file), android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
@@ -207,21 +207,32 @@ class PenguinViewModel @JvmOverloads constructor(application: Application, priva
             }
         }
     }
-    fun saveEntry(text: String, manual: Boolean = true) {
+    fun saveEntry(text: String, manual: Boolean = true, dateConfirmed: Boolean = false) {
         val (habit, amount) = validEntry(text) ?: return
         val entryDate = today
         val snapshot = analysis?.takeIf { it.habitId == habit.id && it.date == today }
-        if (!manual && (habit.type != HabitType.READING || snapshot?.result?.decision != PhotoDecision.POSITIVE)) {
-            error = "Do tego zapisu potrzebne jest nowe zdjęcie, na którym model wykryje papier."; return
+        val ocr=snapshot?.result
+        if (!manual && (ocr?.engine!="OCR" || ocr.decision!=PhotoDecision.POSITIVE)) {
+            error = "Najpierw odczytaj nowe zdjęcie albo zapisz wynik ręcznie."; return
         }
-        val detected = habit.type == HabitType.READING && !manual
+        if (!manual && habit.type!=HabitType.READING && (!dateConfirmed || !OcrPolicy.matches(ocr!!.candidates,amount))) {
+            error = "Wybierz odczytany wynik i potwierdź, że podsumowanie dotyczy dzisiaj. Inny wynik możesz zapisać ręcznie."; return
+        }
+        val detected = !manual
         val id = UUID.randomUUID().toString()
         val row = EntryRow(id, habit.id, entryDate.toString(), amount, HabitRules.points(habit.type, amount, habit.goal),
-            when { detected -> "Wykryto papier; liczba stron zadeklarowana"; habit.type == HabitType.READING -> "Wpis ręczny · bez weryfikacji zdjęciem"; else -> "Wpis ręczny" },
-            when { detected -> "OBJECT_DETECTED"; habit.type == HabitType.READING -> "MANUAL_UNVERIFIED"; else -> "MANUAL" },
+            when { detected && habit.type==HabitType.READING -> "OCR · wykryto tekst; liczba stron zadeklarowana"; detected -> "OCR · odczyt potwierdzony przez Ciebie"; habit.type == HabitType.READING -> "Wpis ręczny · bez weryfikacji zdjęciem"; else -> "Wpis ręczny" },
+            when { detected && habit.type==HabitType.READING -> "OCR_TEXT_DETECTED"; detected -> "OCR_USER_CONFIRMED"; habit.type == HabitType.READING -> "MANUAL_UNVERIFIED"; else -> "MANUAL" },
             "LOCAL_ONLY", habit.name, habit.type.unit)
         val evidence = snapshot?.result?.let { result ->
-            val json = JSONArray().apply { result.labels.forEach { label -> put(JSONObject().put("text", label.text).put("confidence", label.confidence.toDouble()).put("index", label.index)) } }
+            val json = JSONArray().apply {
+                if(result.engine=="OCR") {
+                    // Keep a compact audit summary, never the full page or health-screen text.
+                    put(JSONObject().put("engine","OCR").put("characters",result.recognizedText.length)
+                        .put("candidates",JSONArray().apply {result.candidates.forEach {put(it.amount)}})
+                        .put("usedOcr",detected).put("dateConfirmed",detected && dateConfirmed))
+                }else result.labels.forEach { label -> put(JSONObject().put("text", label.text).put("confidence", label.confidence.toDouble()).put("index", label.index)) }
+            }
             PhotoEvidenceRow(id, result.decision.name, json.toString(), result.elapsedMs, result.model, result.policy)
         }
         runOperation {
