@@ -1,0 +1,33 @@
+# Local Android tools and generated files
+.gradle/
+.kotlin/
+.local-tools/
+**/build/
+**/node_modules/
+local.properties
+.idea/
+*.iml
+.DS_Store
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Distribution packages live in Firebase App Distribution, not Git
+*.apk
+*.aab
+
+# Credentials, signing keys and private device data
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.db
+*.db-wal
+*.db-shm
+*service-account*.json
+*serviceAccount*.json
+private-*/
+private-*.json
+Backup-codes-*
+Kody/

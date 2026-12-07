@@ -1,0 +1,122 @@
+[
+  {
+    "id": "paper-0",
+    "split": "calibration",
+    "expected": "PAPER",
+    "file": "paper-0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Open_book_1_(Unsplash).jpg",
+    "author": "Alina Daniker <a rel=\"nofollow\" class=\"external text\" href=\"https://unsplash.com/@alinadaniker\">alinadaniker</a>",
+    "license": "CC0",
+    "sha256": "528d6812e3beb6eabd69737fb3b2dbd2db5c1264b6f7cb4f174f33b8e5c745a7"
+  },
+  {
+    "id": "paper-1",
+    "split": "calibration",
+    "expected": "PAPER",
+    "file": "paper-1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Newspapers2.jpg",
+    "author": "cottonbro studio, lil artsy, pixabay, RODNAE productions",
+    "license": "CC0",
+    "sha256": "c648c9609bcc79dc3a94f070f8de6e10e2b7678297c8a8a05191640facbda812"
+  },
+  {
+    "id": "paper-2",
+    "split": "calibration",
+    "expected": "PAPER",
+    "file": "paper-2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Newspaper_.jpg",
+    "author": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:3steph14&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:3steph14 (page does not exist)\">3steph14</a>",
+    "license": "CC BY-SA 3.0",
+    "sha256": "af6f886482a9e6560352be86a3f1524550d060249b9d4ab76d758fb5826ae57c"
+  },
+  {
+    "id": "paper-3",
+    "split": "validation",
+    "expected": "PAPER",
+    "file": "paper-3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Newspaper_Titles.jpg",
+    "author": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/39908901@N06\">m01229</a>",
+    "license": "CC BY 2.0",
+    "sha256": "e794df5a170649e3dfc5fcdd2e0f7e91a7658a374a4ee39ca5779e4424d15b5e"
+  },
+  {
+    "id": "paper-4",
+    "split": "validation",
+    "expected": "PAPER",
+    "file": "paper-4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:World_newspaper.jpg",
+    "author": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+    "license": "Public domain",
+    "sha256": "8aeea49aae534ba5ccf2dd33f62658afac404f884d352aca41cad2f2e8f2a498"
+  },
+  {
+    "id": "paper-5",
+    "split": "validation",
+    "expected": "PAPER",
+    "file": "paper-5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Newspaper.jpg",
+    "author": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+    "license": "Public domain",
+    "sha256": "c478c58d338b9935befcb1c9f2542e8ba700944fb97d72b60951df3e42c1e51e"
+  },
+  {
+    "id": "other-0",
+    "split": "calibration",
+    "expected": "OTHER",
+    "file": "coffee.png",
+    "source": "https://scikit-image.org/docs/stable/api/skimage.data.html",
+    "author": "See scikit-image data attribution",
+    "license": "See SOURCES.md",
+    "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7"
+  },
+  {
+    "id": "other-1",
+    "split": "calibration",
+    "expected": "OTHER",
+    "file": "astronaut.png",
+    "source": "https://scikit-image.org/docs/stable/api/skimage.data.html",
+    "author": "See scikit-image data attribution",
+    "license": "See SOURCES.md",
+    "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+  },
+  {
+    "id": "other-2",
+    "split": "calibration",
+    "expected": "OTHER",
+    "file": "chelsea.png",
+    "source": "https://scikit-image.org/docs/stable/api/skimage.data.html",
+    "author": "See scikit-image data attribution",
+    "license": "See SOURCES.md",
+    "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+  },
+  {
+    "id": "other-3",
+    "split": "validation",
+    "expected": "OTHER",
+    "file": "rocket.jpg",
+    "source": "https://scikit-image.org/docs/stable/api/skimage.data.html",
+    "author": "See scikit-image data attribution",
+    "license": "See SOURCES.md",
+    "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c"
+  },
+  {
+    "id": "other-4",
+    "split": "validation",
+    "expected": "OTHER",
+    "file": "camera.png",
+    "source": "https://scikit-image.org/docs/stable/api/skimage.data.html",
+    "author": "See scikit-image data attribution",
+    "license": "See SOURCES.md",
+    "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a"
+  },
+  {
+    "id": "other-5",
+    "split": "validation",
+    "expected": "OTHER",
+    "file": "hubble_deep_field.jpg",
+    "source": "https://scikit-image.org/docs/stable/api/skimage.data.html",
+    "author": "See scikit-image data attribution",
+    "license": "See SOURCES.md",
+    "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4"
+  }
+]

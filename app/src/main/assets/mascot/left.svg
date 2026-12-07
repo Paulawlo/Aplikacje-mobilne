@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 230" width="260" height="230"><defs>
+ <radialGradient id="penguin-fur" cx=".29" cy=".24" r=".84"><stop stop-color="#68526f" /><stop offset=".65" stop-color="#49364f" /><stop offset="1" stop-color="#38263f" /></radialGradient>
+ <linearGradient id="penguin-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67516a" /><stop offset="1" stop-color="#2b2034" /></linearGradient>
+ <radialGradient id="penguin-cream" cx=".33" cy=".27" r=".87"><stop stop-color="#fffef7" /><stop offset=".75" stop-color="#fff6e8" /><stop offset="1" stop-color="#f1dccd" /></radialGradient>
+ <linearGradient id="penguin-scarf" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#f46aa4" /><stop offset=".46" stop-color="#cf367a" /><stop offset="1" stop-color="#922252" /></linearGradient>
+ <linearGradient id="penguin-feet" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#f5bb78" /><stop offset="1" stop-color="#c27b4f" /></linearGradient>
+ <linearGradient id="penguin-ice" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#f1ffff" /><stop offset="1" stop-color="#c8e7ed" /></linearGradient>
+ <linearGradient id="penguin-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b5cddb" /><stop offset="1" stop-color="#8da9c5" /></linearGradient>
+ <radialGradient id="penguin-glow"><stop stop-color="#e9adca" stop-opacity=".48" /><stop offset="1" stop-color="#e9adca" stop-opacity="0" /></radialGradient>
+ <radialGradient id="penguin-shadow"><stop stop-color="#392339" stop-opacity=".4" /><stop offset="1" stop-color="#392339" stop-opacity="0" /></radialGradient>
+ <filter id="penguin-soft" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="3" /></filter>
+</defs>
+<g class="wing-left"><path d="M89 111c-15 2-29 20-30 36-1 9 5 12 12 7l24-23Z" fill="url(#penguin-wing)" stroke="#35253e" stroke-width="2" /><path d="M83 118c-9 5-15 13-18 22" stroke="#9b7c98" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round" fill="none" /></g>
+ </svg>
