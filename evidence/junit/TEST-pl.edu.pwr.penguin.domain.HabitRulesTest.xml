@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pl.edu.pwr.penguin.domain.HabitRulesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T21:06:17" hostname="PAULINA_LAPTOP" time="0.065">
+  <properties/>
+  <testcase name="pointsRespectPartialCapsAndSleepMinimum" classname="pl.edu.pwr.penguin.domain.HabitRulesTest" time="0.006"/>
+  <testcase name="thresholdAndRestDays" classname="pl.edu.pwr.penguin.domain.HabitRulesTest" time="0.041"/>
+  <testcase name="validationAndMondayChange" classname="pl.edu.pwr.penguin.domain.HabitRulesTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

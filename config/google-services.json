@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "646700970307",
+    "project_id": "pingwinek-c547c",
+    "storage_bucket": "pingwinek-c547c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:646700970307:android:28f79497d048f384a7bff6",
+        "android_client_info": {
+          "package_name": "pl.edu.pwr.penguin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "646700970307-qr3m0ied0r0ia4f0cnfhpn8gpebsl3e2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPDeVCwkh5YuHozImrgjJe5UnFzFXbwIo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "646700970307-qr3m0ied0r0ia4f0cnfhpn8gpebsl3e2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

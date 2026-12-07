@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-05T21:00:14.457Z",
+  "project": "pingwinek-c547c",
+  "scope": "Real-service security rules trial, not native synchronization",
+  "tests": [
+    {
+      "name": "C01-own-private-read",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "name": "C02-partner-private-denied",
+      "status": "PASS",
+      "actual": 403
+    },
+    {
+      "name": "C03-unauthenticated-denied",
+      "status": "PASS",
+      "actual": 403
+    },
+    {
+      "name": "C04-two-members-concurrent-public-read",
+      "status": "PASS",
+      "actual": [
+        200,
+        200
+      ]
+    },
+    {
+      "name": "C05-stranger-group-denied",
+      "status": "PASS",
+      "actual": 403
+    },
+    {
+      "name": "C06-concurrent-forged-writes-denied",
+      "status": "PASS",
+      "actual": [
+        403,
+        403
+      ]
+    },
+    {
+      "name": "C07-retry-does-not-change-public-state",
+      "status": "PASS",
+      "actual": [
+        403,
+        200
+      ]
+    },
+    {
+      "name": "C08-membership-revocation-denies-existing-session",
+      "status": "PASS",
+      "actual": 403
+    }
+  ],
+  "cleanup": true
+}

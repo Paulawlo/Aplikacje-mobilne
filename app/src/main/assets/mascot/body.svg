@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 230" width="260" height="230"><defs>
+ <radialGradient id="penguin-fur" cx=".29" cy=".24" r=".84"><stop stop-color="#68526f" /><stop offset=".65" stop-color="#49364f" /><stop offset="1" stop-color="#38263f" /></radialGradient>
+ <linearGradient id="penguin-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67516a" /><stop offset="1" stop-color="#2b2034" /></linearGradient>
+ <radialGradient id="penguin-cream" cx=".33" cy=".27" r=".87"><stop stop-color="#fffef7" /><stop offset=".75" stop-color="#fff6e8" /><stop offset="1" stop-color="#f1dccd" /></radialGradient>
+ <linearGradient id="penguin-scarf" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#f46aa4" /><stop offset=".46" stop-color="#cf367a" /><stop offset="1" stop-color="#922252" /></linearGradient>
+ <linearGradient id="penguin-feet" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#f5bb78" /><stop offset="1" stop-color="#c27b4f" /></linearGradient>
+ <linearGradient id="penguin-ice" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#f1ffff" /><stop offset="1" stop-color="#c8e7ed" /></linearGradient>
+ <linearGradient id="penguin-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b5cddb" /><stop offset="1" stop-color="#8da9c5" /></linearGradient>
+ <radialGradient id="penguin-glow"><stop stop-color="#e9adca" stop-opacity=".48" /><stop offset="1" stop-color="#e9adca" stop-opacity="0" /></radialGradient>
+ <radialGradient id="penguin-shadow"><stop stop-color="#392339" stop-opacity=".4" /><stop offset="1" stop-color="#392339" stop-opacity="0" /></radialGradient>
+ <filter id="penguin-soft" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="3" /></filter>
+</defs>
+<g class="mascot-body">
+ <ellipse cx="106" cy="193" rx="22" ry="9" fill="url(#penguin-feet)" stroke="#ae6b48" stroke-width=".7" /><ellipse cx="156" cy="193" rx="22" ry="9" fill="url(#penguin-feet)" stroke="#ae6b48" stroke-width=".7" />
+ <path d="M71 117c0-45 21-74 59-74s59 29 59 74c0 50-20 78-59 78s-59-28-59-78Z" fill="url(#penguin-fur)" stroke="#35243c" stroke-width="2.2" />
+ <path d="M111 47c2-12 13-19 25-16-4 4-6 7-6 11 5-5 12-6 17-3l-8 9" fill="url(#penguin-fur)" />
+ <path d="M83 82c7-21 22-30 36-31" stroke="#ad8eaa" stroke-opacity=".32" stroke-width="3" stroke-linecap="round" fill="none" />
+ <path d="M130 78c-16-24-44-17-49 10-4 19 3 32 14 43-10 34 4 57 35 57s45-23 35-57c11-11 18-24 14-43-5-27-33-34-49-10Z" fill="url(#penguin-cream)" />
+ <ellipse cx="130" cy="172" rx="19" ry="5" fill="#fffaf2" opacity=".55" />
+ <ellipse cx="94" cy="115" rx="9" ry="5" fill="#e28ca7" opacity=".8" /><ellipse cx="166" cy="115" rx="9" ry="5" fill="#e28ca7" opacity=".8" />
+ <path d="M120 115q10-9 20 0l-10 10Z" fill="url(#penguin-feet)" /><path d="m123 115 7-2 7 2" stroke="#ffdda0" stroke-width="1.3" stroke-linecap="round" fill="none" /><path d="M124 129q6 5 12 0" stroke="#805963" stroke-width="1.6" stroke-linecap="round" fill="none" />
+ <path d="M83 131q47 20 94-1l-2 16q-44 19-90 0Z" fill="#291b30" opacity=".25" />
+ <g class="scarf-tail"><path d="m147 143-6 35q-1 5 4 6l12 2q6 1 7-5l-6-39Z" fill="url(#penguin-scarf)" stroke="#9f285b" stroke-width=".8" /><path d="m144 165 16 3m-17 7 18 3" stroke="#f49abc" stroke-width="3" fill="none" /><path d="m144 182-1 4m6-3-1 5m6-4-1 5m6-5v4" stroke="#af2e65" stroke-width="1.8" stroke-linecap="round" fill="none" /></g>
+ <path d="M83 127q47 20 94-1l-2 17q-44 19-90 0Z" fill="url(#penguin-scarf)" stroke="#982354" stroke-width="1" />
+ <path d="M87 130q41 16 85 0" stroke="#ff9bc5" stroke-width="2.3" stroke-linecap="round" opacity=".75" fill="none" /><path d="M91 141q30 10 53 5" stroke="#9b2355" stroke-opacity=".35" stroke-width="1.5" fill="none" />
+ <path d="m104 193 1 4m6-4 1 4m39-4-1 4m7-4-1 4" stroke="#ad6a48" stroke-width="1.2" stroke-linecap="round" fill="none" />
+</g></svg>

@@ -1,0 +1,33 @@
+﻿ID;Wymaganie;Scenariusz;Dane;Oczekiwane;Rzeczywiste;Status;Dowód
+F1;Ankieta;Powrót między krokami;"sen 8; odpowiedzi nieznane";Odpowiedzi zachowane;Zachowane, także po powrocie do motywacji;PASS;"UI02; test SavedStateHandle"
+F2;Propozycje;Zakończenie ankiety;czytanie, sen, kroki;Trzy cele z ankiety;Trzy propozycje, sen 8 z ankiety;PASS;UI03
+F3;Edycja planu;Zmiana celów przed zapisem;trzy wybrane typy;Zapis wybranych wartości;Plan i walidacja w natywnej aplikacji;PASS;NativeParityTest
+F4;Trwałość;Restart aplikacji;zapisane nawyki/wyniki;Dane pozostają;Room i ustawienia pozostają;PASS;"UI09; Room reopen"
+F5;Trzy rodzaje;Wpis ręczny / zdjęcie czytania;"strony; godziny; kroki";Obsługa wszystkich typów;"Obsługiwane; model tylko przy czytaniu";PASS;"JVM; native tests"
+F6;Plan dnia;Dzień aktywny i odpoczynek;harmonogram tygodnia;Wpis tylko w planowany dzień;Lista i dostępność zależna od harmonogramu;PASS;"HabitRulesTest; UI04"
+F7;Zmiana harmonogramu;Zmiana celu przed poniedziałkiem;cel 5 → 10;"Od następnego poniedziałku; stare punkty bez zmian";Test granicy tygodnia i historii przechodzi;PASS;"Milestone7RulesTest; midnight instrumented"
+F8;Historia;Archiwizacja po wpisie;4 strony = 8 pkt;Wpisy i brakujące dni;"Wpisy zachowane; brak osi dni bez wykonania";PARTIAL;"UI13; przegląd History"
+F9;Czwarty nawyk;Upływ 14 dni;"ankieta; data rozpoczęcia";Trzy propozycje i odłożenie;Automat niezaimplementowany;BLOCKED;przegląd kodu
+F10;Wspólny pingwin;Dwie osoby w grupie;dwa konta;Jednakowy stan po synchronizacji;Brak natywnej integracji grup;BLOCKED;"GroupScreen; brak SDK"
+F11;Wkład grupy;Rozliczenie dwóch osób;progi tygodniowe;Uwzględnienie obu wyników;"Funkcje progów testowane; brak rozliczenia serwerowego";PARTIAL;Milestone7RulesTest
+F12;Tolerancja;Próg 75%;dokładnie 75%;Zachowanie według zasad;"Funkcja progu działa; brak pełnego cyklu grupy";PARTIAL;JVM progi
+F13;Choroba i zdrowienie;Wyniki poniżej/ponad próg;"74.9;75;90%";Zmiana zdrowia i śmierć po 14 dniach zera;"Delta testowana; brak trwałego cyklu życia grupy";PARTIAL;healthDelta tests
+F14;Punkty;Zapis 4 stron przy celu 5;4/5;8 pkt;"8 pkt; wpis ręczny oznaczony";PASS;"UI08; JVM"
+F15;Brak duplikatów;Dwa wpisy tego samego dnia;ten sam habitId/date;Jeden wpis i jedna operacja;Unikalny indeks i transakcja;PASS;instrumented uniqueness/retry
+F16;Stan rozliczenia;Podgląd stanu grupy offline;oczekujący wpis;Jawny stan tolerancji i rozliczenia;"Zapis lokalny jawny; brak rozliczenia grupy";PARTIAL;"UI14; GroupScreen"
+F17;Aparat;Otwórz i anuluj;czytanie 4 strony;"Aparat; formularz pozostaje";"Aparat systemowy; anulowanie nie gubi liczby";PASS;UI06–07
+F18;OCR → klasyfikacja;Zmiana zakresu uzgodniona w M6;Paper ML Kit;"Wykrycie papieru; bez dowodu czytania";"Model lokalny; nie OCR i nie Book";CHANGED;"M6 raport; PaperPolicy"
+F19;Analiza;Oddzielne calibration/validation;12 publicznych zdjęć;Progi i jawne ograniczenia;"Próg 0.75; 1/3 pozytywnych walidacji zaakceptowana";PASS-PILOT;ml-m6/summary.json
+F20;Niepewność;Niepewne zdjęcie lub błąd;"Paper 0.35–0.75; uszkodzony plik";Wskazówki i ręczny zapis;Oddzielne stany i bez weryfikacji zdjęciem;PASS;"PaperPolicyTest; instrumented corrupt file"
+F21;Zaproszenia;Utworzenie pary;dwa konta;Ta sama grupa w obu aplikacjach;Brak implementacji natywnej;BLOCKED;przegląd
+F22;Postęp znajomych;Odczyt i prywatność;członek i obcy;Dane publiczne tylko dla członków;"Reguły potwierdzone lokalnie i w chmurze; brak ekranu danych";PARTIAL;"Firestore 12; cloud C01–C08"
+F23;Offline;"Wyłącz sieć; zapisz; restart";czytanie 4 strony;Lokalne nawyki i historia działają;"Wpis i 8 pkt pozostają; model działa bez sieci";PASS;"UI08–09; model-offline-test"
+F24;Synchronizacja;Powrót sieci po dwóch wpisach;dwie operacje outbox;Wysłanie bez duplikatów i obsługa konfliktów;"Operacje pozostają WAITING_FOR_BACKEND; brak wysyłki";BLOCKED;UI14
+F25;Status wysyłki;Oczekiwanie i ponowienie;LOCAL_ONLY;Czeka/potwierdzony/błąd;"Komunikaty lokalne; brak potwierdzeń backendu";PARTIAL;"UI14; EntryRow"
+NF1;Platforma;Testy na API26 i API35;emulatory x86_64;Uruchomienie i podstawowe przepływy;"Wyniki w evidence; bez fizycznego telefonu";PASS-EMULATOR;instrumentation-api26/35
+NF2;SQLite;Migracja v1→v2 i restart;Room v2;Bez utraty wpisów;Migracja bez fallbackToDestructiveMigration;PASS;instrumented migration
+NF3;Duży tekst;"320 dp; font_scale1.8";cztery główne widoki;Czytelność i dostęp do akcji;Zrzuty i scenariusze w evidence/api*/;SEE-EVIDENCE;UI17–18
+NF4;Przypomnienia;Zgoda i testowy komunikat;"19:00; pozostały nawyk";Powiadomienie tylko gdy brak wpisu;"Worker + polityka; wysyłka próbna sprawdzana w UI";SEE-EVIDENCE;"ReminderPolicyTest; UI15–18"
+NF5;Prywatność zdjęć;Analiza zdjęcia;"plik cache; EXIF";Lokalna analiza i usunięcie kopii;"Kopia usuwana w finally; oryginał galerii bez zmian";PASS;"PhotoFiles; instrumented"
+NF6;Brak aparatu;Brak obsługującej aplikacji;ActivityNotFoundException;Alternatywa galeria;"Ścieżka błędu istnieje; nie wyłączano systemowego aparatu";NOT-TESTED;przegląd MainActivity
+NF7;Automatyczna progresja i przedłużenie;"Kilka tygodni; streak14";sen i czytanie;Automatyczne cele i dodatkowy dzień;"Niezaimplementowane; nie udawać w demonstracji";BLOCKED;przegląd kodu

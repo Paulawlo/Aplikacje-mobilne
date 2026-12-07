@@ -1,0 +1,5 @@
+id,split,expected,file,source,author,license,sha256,background,lighting,phone
+own-cal-paper-01,calibration,PAPER,own-cal-paper-01.jpg,own-photo,TWOJE_IMIE,private,SHA256,desk,daylight,PHONE_MODEL
+own-cal-other-01,calibration,OTHER,own-cal-other-01.jpg,own-photo,TWOJE_IMIE,private,SHA256,desk,artificial,PHONE_MODEL
+own-val-paper-01,validation,PAPER,own-val-paper-01.jpg,own-photo,TWOJE_IMIE,private,SHA256,bed,shadow,PHONE_MODEL
+own-val-other-01,validation,OTHER,own-val-other-01.jpg,own-photo,TWOJE_IMIE,private,SHA256,fabric,daylight,PHONE_MODEL

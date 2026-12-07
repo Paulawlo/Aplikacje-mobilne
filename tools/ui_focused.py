@@ -1,0 +1,10 @@
+from pathlib import Path
+exec((Path(__file__).parent/'ui_scenarios.py').read_text(encoding='utf-8').split('# All destructive setup')[0])
+checks=json.loads((out/'results.json').read_text(encoding='utf-8'))
+call('shell','settings','put','system','font_scale','1.8')
+call('shell','am','force-stop',pkg);start();click('Ustawienia')
+click('Godzina · 19:00',True);shot('time-large-text')
+click('Anuluj');check('UI18-duzy-tekst-dialog-godziny')
+call('shell','settings','put','system','font_scale','1.0')
+call('shell','am','force-stop',pkg);start();click('Nawyki')
+print('COMPLETE focused',api,len(checks),flush=True)

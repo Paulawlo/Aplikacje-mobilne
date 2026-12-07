@@ -1,0 +1,32 @@
+{
+  "junit": {
+    "passed": 17,
+    "failed": 0
+  },
+  "instrumentation": {
+    "api26": 15,
+    "api35": 15
+  },
+  "ui": {
+    "26": 20,
+    "35": 21
+  },
+  "firestoreEmulator": 12,
+  "firestoreReal": 8,
+  "mlOffline": {
+    "api26": true,
+    "api35": true
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 15
+  },
+  "fullMvpAccepted": false,
+  "blockers": [
+    "native Firebase/group integration",
+    "trusted sync backend",
+    "fourth habit and progression",
+    "missing-day history and extension"
+  ],
+  "userEmulatorDataPreserved": true
+}

@@ -1,0 +1,28 @@
+{
+  "serial": "emulator-5580",
+  "package": "pl.edu.pwr.penguin",
+  "version": "0.3.0-rc1",
+  "tables": {
+    "habits": {
+      "before": 3,
+      "after": 3,
+      "all_rows_unchanged": true
+    },
+    "entries": {
+      "before": 3,
+      "after": 3,
+      "all_rows_unchanged": true
+    },
+    "pending_operations": {
+      "before": 3,
+      "after": 3,
+      "all_rows_unchanged": true
+    },
+    "photo_evidence": {
+      "before": 0,
+      "after": 0,
+      "all_rows_unchanged": true
+    }
+  },
+  "apk_sha256": "f4be15967d84c7f6ca44695e0f24780cfd941c5c39ef60a35a5a25fe0f93575f"
+}

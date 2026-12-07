@@ -1,0 +1,99 @@
+NetworkFactories for: WIFI WIFI_UT TelephonyNetworkFactory[0] PhoneSwitcherNetworkRequstListener
+
+Active default network: none
+
+Current Networks:
+
+Network Requests:
+  uid/pid:10029/1787 NetworkRequest [ LISTEN id=5, [] ]
+  uid/pid:1000/1650 NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:1000/1650 NetworkRequest [ TRACK_DEFAULT id=3, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:10013/1755 NetworkRequest [ LISTEN id=7, [ Capabilities: NOT_RESTRICTED] ]
+  uid/pid:1000/1650 NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:1000/1650 NetworkRequest [ LISTEN id=4, [ Transports: CELLULAR|WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  uid/pid:10030/2592 NetworkRequest [ LISTEN id=6, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED] ]
+  
+mLegacyTypeTracker:
+  Supported types: 0 1 2 3 4 5 10 11 12 13 14 15 17
+  Current state:
+
+mNetTransitionWakeLock: currently held, last requested for NetworkAgentInfo [WIFI () - 102]
+
+Tethering:
+  Configuration:
+    tetherableUsbRegexs: []
+    tetherableWifiRegexs: []
+    tetherableBluetoothRegexs: []
+    isDunRequired: false
+    preferredUpstreamIfaceTypes: [MOBILE, WIFI, MOBILE_HIPRI, BLUETOOTH, ETHERNET]
+    dhcpRanges: [192.168.42.2, 192.168.42.254, 192.168.43.2, 192.168.43.254, 192.168.44.2, 192.168.44.254, 192.168.45.2, 192.168.45.254, 192.168.46.2, 192.168.46.254, 192.168.47.2, 192.168.47.254, 192.168.48.2, 192.168.48.254, 192.168.49.2, 192.168.49.254]
+    defaultIPv4DNS: [8.8.4.4, 8.8.8.8]
+  Tether state:
+    Upstream wanted: false
+  Log:
+    12-05 20:12:29.522 - MARK constructed
+    12-05 20:12:25.427 - wlan0 is not a tetherable iface, ignoring
+    12-05 20:12:25.427 - wlan0 is not a tetherable iface, ignoring
+    12-05 21:55:53.674 - wlan0 is not a tetherable iface, ignoring
+    12-05 21:55:53.675 - wlan0 is not a tetherable iface, ignoring
+
+Packet keepalives:
+
+Bad Wi-Fi avoidance: unrestricted
+
+
+mValidationLogs (most recent first):
+102 - "AndroidWifi"
+  12-05 21:55:54.030 - PROBE_DNS www.google.com 64ms OK 142.251.157.119,142.251.151.119,142.251.152.119,142.251.155.119,142.251.150.119,142.251.156.119,142.251.154.119,142.251.153.119
+  12-05 21:55:54.030 - PROBE_DNS connectivitycheck.gstatic.com 64ms OK 142.251.150.120
+  12-05 21:55:54.123 - PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=90ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 20:55:53 GMT], X-Android-Received-Millis=[1796504154122], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796504154081]}
+  12-05 21:55:54.206 - PROBE_HTTPS https://www.google.com/generate_204 time=169ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 20:55:53 GMT], X-Android-Received-Millis=[1796504154206], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796504154176]}
+101 - "AndroidWifi"
+  12-05 20:12:25.943 - PROBE_DNS connectivitycheck.gstatic.com 100ms OK 142.251.150.120
+  12-05 20:12:26.191 - PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=246ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:12:54 GMT], X-Android-Received-Millis=[1796497946191], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497945971]}
+  12-05 20:12:27.036 - PROBE_HTTPS https://www.google.com/generate_204 time=1090ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:12:55 GMT], X-Android-Received-Millis=[1796497947035], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497946901]}
+  12-05 20:12:57.754 - PROBE_DNS www.google.com 208ms OK 142.251.156.119,142.251.155.119,142.251.151.119,142.251.152.119,142.251.154.119,142.251.153.119,142.251.157.119,142.251.150.119,2001:4860:482b:7700::,2001:4860:4826:7700::,2001:4860:4828:7700::,2001:4860:4829:7700::,2001:4860:4827:7700::,2001:4860:482a:7700::,2001:4860:482c:7700::,2001:4860:482d:7700::
+  12-05 20:12:57.763 - PROBE_DNS connectivitycheck.gstatic.com 217ms OK 142.251.150.120,2001:4860:4826:7800::
+  12-05 20:12:57.780 - PROBE_HTTPS https://www.google.com/generate_204 time=25ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:12:58 GMT], X-Android-Received-Millis=[1796497977780], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497977756]}
+  12-05 20:12:57.787 - PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=23ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:12:58 GMT], X-Android-Received-Millis=[1796497977786], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497977764]}
+  12-05 20:13:10.650 - PROBE_DNS connectivitycheck.gstatic.com 7ms OK 142.251.150.120,2001:4860:4826:7800::
+  12-05 20:13:10.678 - PROBE_DNS www.google.com 36ms OK 142.251.156.119,142.251.155.119,142.251.151.119,142.251.152.119,142.251.154.119,142.251.153.119,142.251.157.119,142.251.150.119,2001:4860:482b:7700::,2001:4860:4826:7700::,2001:4860:4828:7700::,2001:4860:4829:7700::,2001:4860:4827:7700::,2001:4860:482a:7700::,2001:4860:482c:7700::,2001:4860:482d:7700::
+  12-05 20:13:10.711 - PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=46ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:13:11 GMT], X-Android-Received-Millis=[1796497990710], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497990665]}
+  12-05 20:13:10.743 - PROBE_HTTPS https://www.google.com/generate_204 time=63ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:13:11 GMT], X-Android-Received-Millis=[1796497990743], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497990681]}
+  12-05 20:30:35.225 - PROBE_DNS www.google.com 1276ms OK 142.251.155.119,142.251.150.119,142.251.157.119,142.251.152.119,142.251.156.119,142.251.154.119,142.251.153.119,142.251.151.119,2001:4860:482c:7700::,2001:4860:4826:7700::,2001:4860:482a:7700::,2001:4860:4829:7700::,2001:4860:4828:7700::,2001:4860:4827:7700::,2001:4860:482d:7700::,2001:4860:482b:7700::
+  12-05 20:30:35.291 - PROBE_DNS connectivitycheck.gstatic.com 1341ms OK 142.251.150.120,2001:4860:4826:7800::
+  12-05 20:30:35.930 - PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=637ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:30:36 GMT], X-Android-Received-Millis=[1796499035929], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796499035707]}
+  12-05 20:30:36.315 - PROBE_HTTPS https://www.google.com/generate_204 time=1071ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:30:36 GMT], X-Android-Received-Millis=[1796499036314], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796499035949]}
+  12-05 20:47:25.867 - PROBE_DNS www.google.com 6ms FAIL
+  12-05 20:47:25.872 - PROBE_HTTPS https://www.google.com/generate_204 Probably not a portal: exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+  12-05 20:47:25.874 - PROBE_DNS connectivitycheck.gstatic.com 14ms FAIL
+  12-05 20:47:25.876 - PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probably not a portal: exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+  12-05 20:47:25.892 - PROBE_FALLBACK http://www.google.com/gen_204 Probably not a portal: exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+100 - epc.tmobile.com
+  12-05 20:12:11.010 - PROBE_DNS www.google.com 83ms OK 142.251.155.119,142.251.151.119,142.251.152.119,142.251.154.119,142.251.153.119,142.251.157.119,142.251.150.119,142.251.156.119,2001:4860:482d:7700::,2001:4860:482c:7700::,2001:4860:482a:7700::,2001:4860:4827:7700::,2001:4860:4829:7700::,2001:4860:4828:7700::,2001:4860:4826:7700::,2001:4860:482b:7700::
+  12-05 20:12:11.049 - PROBE_DNS connectivitycheck.gstatic.com 122ms OK 142.251.150.120,2001:4860:4826:7800::
+  12-05 20:12:11.141 - PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=73ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:12:39 GMT], X-Android-Received-Millis=[1796497931138], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497931097]}
+  12-05 20:12:11.285 - PROBE_HTTPS https://www.google.com/generate_204 time=225ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 05 Dec 2026 19:12:39 GMT], X-Android-Received-Millis=[1796497931285], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1796497931257]}
+
+mNetworkRequestInfoLogs (most recent first):
+  12-05 21:58:58.876 - RELEASE uid/pid:1000/9765 NetworkRequest [ LISTEN id=13, [ Transports: WIFI] ]
+  12-05 21:58:54.378 - REGISTER uid/pid:1000/9765 NetworkRequest [ LISTEN id=13, [ Transports: WIFI] ]
+  12-05 21:55:52.221 - RELEASE uid/pid:1000/9765 NetworkRequest [ LISTEN id=12, [ Transports: WIFI] ]
+  12-05 21:55:47.413 - REGISTER uid/pid:1000/9765 NetworkRequest [ LISTEN id=12, [ Transports: WIFI] ]
+  12-05 21:53:31.140 - RELEASE uid/pid:1000/9765 NetworkRequest [ LISTEN id=11, [ Transports: WIFI] ]
+  12-05 21:53:27.511 - REGISTER uid/pid:1000/9765 NetworkRequest [ LISTEN id=11, [ Transports: WIFI] ]
+  12-05 20:47:28.110 - RELEASE uid/pid:1000/7590 NetworkRequest [ LISTEN id=10, [ Transports: WIFI] ]
+  12-05 20:47:22.083 - REGISTER uid/pid:1000/7590 NetworkRequest [ LISTEN id=10, [ Transports: WIFI] ]
+  12-05 20:38:59.184 - RELEASE uid/pid:10076/4664 NetworkRequest [ LISTEN id=9, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+  12-05 20:14:01.359 - REGISTER uid/pid:10076/4664 NetworkRequest [ LISTEN id=9, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+  12-05 20:13:47.708 - RELEASE uid/pid:10076/3993 NetworkRequest [ LISTEN id=8, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+  12-05 20:13:21.677 - REGISTER uid/pid:10076/3993 NetworkRequest [ LISTEN id=8, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+  12-05 20:12:26.359 - REGISTER uid/pid:10013/1755 NetworkRequest [ LISTEN id=7, [ Capabilities: NOT_RESTRICTED] ]
+  12-05 20:12:20.359 - REGISTER uid/pid:10030/2592 NetworkRequest [ LISTEN id=6, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED] ]
+  12-05 20:12:34.071 - REGISTER uid/pid:10029/1787 NetworkRequest [ LISTEN id=5, [] ]
+  12-05 20:12:31.287 - REGISTER uid/pid:1000/1650 NetworkRequest [ LISTEN id=4, [ Transports: CELLULAR|WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  12-05 20:12:30.988 - REGISTER uid/pid:1000/1650 NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  12-05 20:12:29.744 - REGISTER uid/pid:1000/1650 NetworkRequest [ TRACK_DEFAULT id=3, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+  12-05 20:12:29.514 - REGISTER uid/pid:1000/1650 NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ]
+
+mNetworkInfoBlockingLogs (most recent first):

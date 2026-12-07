@@ -1,0 +1,8 @@
+
+pl.edu.pwr.penguin.Milestone6InstrumentedTest:.
+
+Time: 10.224
+
+OK (1 test)
+
+

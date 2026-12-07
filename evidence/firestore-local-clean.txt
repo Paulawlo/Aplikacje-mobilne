@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: FS01: oba konta czytają własne prywatne wpisy
+ok 1 - FS01: oba konta czytają własne prywatne wpisy
+# Subtest: FS02: członek grupy nie czyta prywatnych danych partnera
+ok 2 - FS02: członek grupy nie czyta prywatnych danych partnera
+# Subtest: FS03: anonim i obce konto nie czytają prywatnych danych
+ok 3 - FS03: anonim i obce konto nie czytają prywatnych danych
+# Subtest: FS04: dwa konta równocześnie odczytują ten sam postęp
+ok 4 - FS04: dwa konta równocześnie odczytują ten sam postęp
+# Subtest: FS05: obcy i anonim nie czytają grupy ani awatara
+ok 5 - FS05: obcy i anonim nie czytają grupy ani awatara
+# Subtest: FS06: członek nie odczytuje innej grupy
+ok 6 - FS06: członek nie odczytuje innej grupy
+# Subtest: FS07: samodzielne dopisanie członkostwa jest blokowane
+ok 7 - FS07: samodzielne dopisanie członkostwa jest blokowane
+# Subtest: FS08: klient nie zmienia zdrowia ani punktów
+ok 8 - FS08: klient nie zmienia zdrowia ani punktów
+# Subtest: FS09: ponowienia i równoczesne próby zapisu nie omijają reguł
+ok 9 - FS09: ponowienia i równoczesne próby zapisu nie omijają reguł
+# Subtest: FS10: próba usunięcia cudzego wpisu jest blokowana
+ok 10 - FS10: próba usunięcia cudzego wpisu jest blokowana
+# Subtest: FS11: lista prywatnych wpisów wyłącznie dla właściciela
+ok 11 - FS11: lista prywatnych wpisów wyłącznie dla właściciela
+# Subtest: FS12: utrata członkostwa odbiera dostęp istniejącemu kontu
+ok 12 - FS12: utrata członkostwa odbiera dostęp istniejącemu kontu
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28679.6266

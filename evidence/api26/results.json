@@ -1,0 +1,122 @@
+[
+  {
+    "scenario": "UI01-czysta-instalacja-offline",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI02-ankieta-zachowana-po-powrocie",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI03-propozycje-na-podstawie-ankiety",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI04-zapis-trzech-nawykow",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI05-motyw-zachowuje-formularz",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI06-aparat-systemowy",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI07-anulowanie-aparatu-zachowuje-wynik",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI08-historia-status-i-punkty",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI09-restart-offline-zachowuje-historie",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI10-anulowanie-motywacji",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI11-zapis-motywacji",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI12-potwierdzenie-archiwizacji",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI13-archiwalna-historia-zachowana",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI14-powrot-sieci-bez-utraty-i-bez-pozorowanej-synchronizacji",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI16-prawdziwe-powiadomienie",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI17-duzy-tekst-Nawyki",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI17-duzy-tekst-Historia",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI17-duzy-tekst-Grupa",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI17-duzy-tekst-Ustawienia",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  },
+  {
+    "scenario": "UI18-duzy-tekst-dialog-godziny",
+    "status": "PASS",
+    "api": 26,
+    "device": "emulator-5582"
+  }
+]
